@@ -13,21 +13,21 @@ who are curious about embodied AI but may not yet be robotics programmers.
 
 ## See the result first
 
-<a href="media/unreal_engine_sim2sim_autonomous_excavator_and_g1.mp4">
+<a href="https://www.youtube.com/watch?v=ZnmPijXa6qU">
   <img src="media/unreal_engine_sim2sim_autonomous_excavator_and_g1_thumbnail.jpg" alt="Autonomous excavator and Unitree G1 operating in an Unreal Engine worksite" width="960">
 </a>
 
-**[Watch the Unreal Engine Sim2Sim demonstration](media/unreal_engine_sim2sim_autonomous_excavator_and_g1.mp4).**
+**[Watch the Unreal Engine Sim2Sim demonstration on YouTube](https://www.youtube.com/watch?v=ZnmPijXa6qU).**
 An excavator trained from an Isaac Sim/PhysX workflow and a Unitree G1 humanoid
 operate in an Unreal Engine environment, with picture-in-picture views showing
 what the robots see. This is the destination; the rest of the repository shows
 how to build toward it.
 
-<a href="media/end_to_end_autonomous_excavation_and_hauling_mission.mp4">
+<a href="https://www.youtube.com/watch?v=HrGDpg4L48c">
   <img src="media/end_to_end_autonomous_excavation_and_hauling_mission_thumbnail.jpg" alt="Excavator loading a haul truck before the truck drives to the dumping area" width="960">
 </a>
 
-**[Watch the full end-to-end excavation and hauling mission](media/end_to_end_autonomous_excavation_and_hauling_mission.mp4).**
+**[Watch the full end-to-end excavation and hauling mission on YouTube](https://www.youtube.com/watch?v=HrGDpg4L48c).**
 The excavator loads a truck, the truck follows its route, and the material is
 dumped at the destination.
 
