@@ -1,0 +1,136 @@
+{
+  "created_at": "2026-07-25T15:43:29",
+  "script": "data_pipeline/mathscavator9000/teleop/teleop_collect.py",
+  "task": "Isaac-Excavator-BC-Transformer-v0",
+  "attempt_index": 59,
+  "joint_names": [
+    "base_chassis_joint",
+    "chassis_boom_joint",
+    "boom_stick_joint",
+    "stick_bucket_joint"
+  ],
+  "initial_joint_pose_rad": [
+    0.00540508795529604,
+    0.7911993861198425,
+    0.4556417763233185,
+    -2.0234405994415283
+  ],
+  "observation_schema_version": 3,
+  "target_observation_dim": 50,
+  "target_observation_names": [
+    "joint_pos_swing",
+    "joint_pos_boom",
+    "joint_pos_stick",
+    "joint_pos_bucket",
+    "joint_vel_swing",
+    "joint_vel_boom",
+    "joint_vel_stick",
+    "joint_vel_bucket",
+    "bucket_pos_x",
+    "bucket_pos_y",
+    "bucket_pos_z",
+    "bucket_vel_x",
+    "bucket_vel_y",
+    "bucket_vel_z",
+    "bucket_low_z",
+    "bucket_curl",
+    "bucket_mass",
+    "delivered_mass",
+    "pit_delta_x",
+    "pit_delta_y",
+    "pit_delta_z",
+    "dump_delta_x",
+    "dump_delta_y",
+    "dump_delta_z",
+    "dump_distance",
+    "pit_xy_distance",
+    "truck_collision",
+    "in_material",
+    "over_bed",
+    "bucket_path_length",
+    "episode_progress",
+    "filtered_action_swing",
+    "filtered_action_boom",
+    "filtered_action_stick",
+    "filtered_action_bucket",
+    "cylinder_load_boom",
+    "cylinder_load_stick",
+    "cylinder_load_bucket",
+    "bucket_reaction_force",
+    "imu_accel_x",
+    "imu_accel_y",
+    "imu_accel_z",
+    "imu_gyro_x",
+    "imu_gyro_y",
+    "imu_gyro_z",
+    "target_error_swing",
+    "target_error_boom",
+    "target_error_stick",
+    "target_error_bucket",
+    "truck_signed_distance"
+  ],
+  "action_schema_version": 3,
+  "action_contract": {
+    "mode": "rate",
+    "schema_version": 3,
+    "max_joint_rate_rad_s": [
+      1.3,
+      1.1,
+      1.1,
+      1.1
+    ],
+    "filter_alpha": 0.0,
+    "legacy_action_scale_rad_per_substep": 0.102
+  },
+  "dt": 0.016666666666666666,
+  "rows": 1173,
+  "duration_s": 19.55,
+  "viewport": "browser_cab",
+  "control_smoothing": {
+    "enabled": true,
+    "update_hz": 60.0,
+    "smoothed_axes": [
+      "swing",
+      "boom",
+      "stick"
+    ],
+    "bucket_passthrough": true,
+    "swing_accel_rad_s2": 1.5,
+    "swing_decel_rad_s2": 3.0,
+    "arm_accel_rad_s2": 2.0,
+    "arm_decel_rad_s2": 4.0
+  },
+  "scene_randomization": {
+    "truck_side": "right",
+    "truck_lateral_offset_m": -0.38843475435824737,
+    "truck_longitudinal_offset_m": 0.5767610887321934,
+    "truck_yaw_deg": -0.220601239124961,
+    "truck_translation_m": [
+      6.771564960479736,
+      -5.543238639831543,
+      0.0
+    ],
+    "dump_point_m": [
+      4.817046642303467,
+      -4.1157026290893555,
+      5.400000095367432
+    ],
+    "ramp_elevation_m": 0.8418517605101247,
+    "pile_shape": "fixed",
+    "pile_dynamics": "fixed",
+    "ramp_pitch": "fixed",
+    "ramp_visual_appearance": "fixed"
+  },
+  "soil_grid": {
+    "dem_grid_nx": 0,
+    "dem_grid_ny": 0,
+    "dem_grid_layers": 0,
+    "shape": "heterogeneous_stone_mound",
+    "grain_count": 3000,
+    "stone_diameter_range_m": [
+      0.1,
+      1.0
+    ],
+    "debug_grid_grain_diameter_m": 0.2
+  }
+}

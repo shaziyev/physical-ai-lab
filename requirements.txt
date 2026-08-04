@@ -1,0 +1,2 @@
+# Install into Isaac Lab's Kit Python, not a separate system Python.
+robomimic==0.3.0

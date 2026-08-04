@@ -1,0 +1,56 @@
+{
+  "manifest_schema_version": 1,
+  "dataset_id": "isaac_mimic_loading_cycles_500",
+  "legacy_ids": [
+    "isaac_mimic_production500_return_complete_physical_contact_free_25s_50d_v4_canonical_left"
+  ],
+  "robot": "mathscavator9000",
+  "task": "loading_cycle",
+  "data_contract": "privileged_state",
+  "description": "Successful Isaac Lab Mimic loading cycles canonicalized to the left-side coordinate frame for privileged teacher training.",
+  "episodes": 500,
+  "frames": 104921,
+  "splits": {
+    "train": 450,
+    "validation": 50,
+    "successful": 500
+  },
+  "observations": {
+    "schema_version": 4,
+    "key": "obs/flat",
+    "dimension": 50,
+    "contains_privileged_simulator_state": true
+  },
+  "actions": {
+    "schema_version": 4,
+    "key": "actions",
+    "dimension": 4,
+    "mode": "rate_direct"
+  },
+  "generation": "Isaac Lab Mimic trajectory generation followed by executed-action relabeling and side canonicalization.",
+  "selection_gates": [
+    "successful retained delivery",
+    "return phase completed",
+    "zero physical collision steps"
+  ],
+  "coordinate_frame": "canonical_left",
+  "consumers": [
+    "models/mathscavator9000/teacher_bc_transformer"
+  ],
+  "files": [
+    {
+      "path": "isaac_mimic_loading_cycles_500.hdf5",
+      "bytes": 66084320,
+      "sha256": "2dceab1abbad1d3ff393ac06d868b239337a9186c8a500ae80a0bfa6bf69ccc2",
+      "distribution": "git-lfs"
+    },
+    {
+      "path": "inspection_sample_4episodes.hdf5",
+      "bytes": 488892,
+      "sha256": "58c2bbb77676db7aed6980e8a2d5d1b2a23b963353def603a221bedbb11e6bc3",
+      "distribution": "git"
+    }
+  ],
+  "license": "Apache-2.0",
+  "license_note": "Repository-generated trajectories are Apache-2.0; third-party simulation components retain the terms in THIRD_PARTY_NOTICES.md."
+}

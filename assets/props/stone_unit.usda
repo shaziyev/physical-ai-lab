@@ -1,0 +1,86 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary SimReady_Metadata = {
+        }
+        string asset_name = "stone_unit"
+        string asset_type = "prop"
+        string source_file = "stone_unit.usda"
+        string usd_date_generated = "2026-08-01"
+    }
+    defaultPrim = "Stone"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Stone" (
+    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxRigidBodyAPI"]
+    kind = "component"
+)
+{
+    float physics:density = 2500
+    bool physics:rigidBodyEnabled = 1
+
+    def Mesh "mesh" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysxCollisionAPI", "MaterialBindingAPI"]
+    )
+    {
+        uniform bool doubleSided = 1
+        point3f[] extent = [(-0.409, -0.416, -0.416), (0.421, 0.414, 0.407)]
+        int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+        int[] faceVertexIndices = [0, 11, 5, 0, 5, 1, 0, 1, 7, 0, 7, 10, 0, 10, 11, 1, 5, 9, 5, 11, 4, 11, 10, 2, 10, 7, 6, 7, 1, 8, 3, 9, 4, 3, 4, 2, 3, 2, 6, 3, 6, 8, 3, 8, 9, 4, 9, 5, 2, 4, 11, 6, 2, 10, 8, 6, 7, 9, 8, 1]
+        rel material:binding = </Stone/Looks/StoneMaterial>
+        rel material:binding:physics = </Stone/PhysicsMaterial>
+        normal3f[] normals = [(-0.6374474, 0.5277319, 0.56139094), (-0.010696218, 0.93590945, 0.3520781), (-0.05610599, 0.90463775, -0.42247215), (-0.52859825, 0.61880684, -0.5810869), (-0.93339926, 0.35381544, 0.05983745), (0.582259, 0.56044406, 0.5889625), (-0.37463266, -0.064237416, 0.92494535), (-0.9464564, -0.3217811, 0.026023475), (-0.32774854, 0.06366489, -0.9426174), (0.47615853, 0.58121043, -0.6598997), (0.5622185, -0.6080423, 0.5605309), (0.06688475, -0.9154699, 0.3967887), (0.015552412, -0.9426438, -0.33343783), (0.6095363, -0.570463, -0.5504884), (0.9229187, -0.3844927, 0.019659936), (0.35139972, -0.017203733, 0.93606746), (-0.5350314, -0.5316973, 0.6565359), (-0.5868996, -0.57564145, -0.56937313), (0.32223508, 0.09820347, -0.9415522), (0.9331502, 0.35355246, 0.06504875)] (
+            interpolation = "uniform"
+        )
+        uniform token physics:approximation = "convexHull"
+        bool physics:collisionEnabled = 1
+        point3f[] points = [(-0.245, 0.397, 0.012), (0.255, 0.414, -0.018), (-0.257, -0.416, 0.021), (0.244, -0.395, -0.015), (0.014, -0.238, 0.386), (-0.018, 0.251, 0.407), (0.011, -0.257, -0.416), (-0.015, 0.231, -0.374), (0.421, 0.018, -0.247), (0.398, -0.012, 0.246), (-0.409, 0.009, -0.252), (-0.387, -0.016, 0.239)]
+        color3f[] primvars:displayColor = [(0.32, 0.24, 0.18)] (
+            interpolation = "constant"
+        )
+        uniform token subdivisionScheme = "none"
+    }
+
+    def Material "PhysicsMaterial" (
+        prepend apiSchemas = ["PhysicsMaterialAPI"]
+    )
+    {
+        float physics:dynamicFriction = 0.82
+        float physics:restitution = 0
+        float physics:staticFriction = 0.9
+    }
+
+    def Scope "Looks"
+    {
+        def Material "StoneMaterial"
+        {
+            token outputs:surface.connect = </Stone/Looks/StoneMaterial/PreviewSurface.outputs:surface>
+
+            def Shader "PreviewSurface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.32, 0.24, 0.18)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.88
+                token outputs:surface
+            }
+        }
+    }
+
+    def BasisCurves "grasp_identifier_01"
+    {
+        int[] curveVertexCounts = [2]
+        float3[] extent = [(-0.4037566, -0.0075, -0.0075), (0.41573954, 0.0075, 0.0075)]
+        point3f[] points = [(-0.3962566, 0, 0), (0.40823954, 0, 0)]
+        color3f[] primvars:displayColor = [(0.1, 0.85, 0.2)] (
+            interpolation = "constant"
+        )
+        uniform token purpose = "guide"
+        uniform token type = "linear"
+        float[] widths = [0.015] (
+            interpolation = "constant"
+        )
+    }
+}

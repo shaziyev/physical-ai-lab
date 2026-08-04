@@ -1,0 +1,57 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary SimReady_Metadata = {
+        }
+        string asset_name = "mathscavator9000"
+        string asset_type = "robot"
+        string source_file = "configuration/mathscavator9000_base.usd"
+        string usd_date_generated = "2026-08-01"
+    }
+    defaultPrim = "MathScavator9000_flat_SLDASM"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "MathScavator9000_flat_SLDASM" (
+    kind = "component"
+    variants = {
+        string Physics = "PhysX"
+        string Sensor = "Sensors"
+    }
+    prepend variantSets = ["Physics", "Sensor"]
+)
+{
+    quatd xformOp:orient = (1, 0, 0, 0)
+    double3 xformOp:scale = (1, 1, 1)
+    double3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+    variantSet "Physics" = {
+        "None" (
+            prepend references = @./configuration/mathscavator9000_base.usd@
+        ) {
+            over "joints" (
+                active = false
+            )
+            {
+            }
+
+        }
+        "PhysX" (
+            prepend payload = @./configuration/mathscavator9000_physics.usd@
+        ) {
+
+        }
+    }
+    variantSet "Sensor" = {
+        "None" {
+
+        }
+        "Sensors" (
+            prepend payload = @./configuration/mathscavator9000_sensor.usd@
+        ) {
+
+        }
+    }
+}
+

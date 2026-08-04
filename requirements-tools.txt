@@ -1,0 +1,6 @@
+# Ordinary-Python asset previews, portable USD checks, and GIF composition.
+-r requirements-test.txt
+imageio>=2.34,<3
+opencv-python-headless>=4.10,<5
+Pillow>=10,<13
+usd-core>=25.5,<27

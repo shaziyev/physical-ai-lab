@@ -1,0 +1,236 @@
+#usda 1.0
+(
+    defaultPrim = "MathScavator9000_flat_SLDASM"
+    metersPerUnit = 1
+    subLayers = [
+        @./mathscavator9000_base.usd@
+    ]
+    upAxis = "Z"
+)
+
+over "MathScavator9000_flat_SLDASM"
+{
+    def PhysicsFixedJoint "root_joint" (
+        prepend apiSchemas = ["PhysicsArticulationRootAPI", "PhysxArticulationAPI"]
+    )
+    {
+        rel physics:body1 = </MathScavator9000_flat_SLDASM/base_link>
+        bool physxArticulation:enabledSelfCollisions = 0
+        int physxArticulation:solverPositionIterationCount = 32
+        int physxArticulation:solverVelocityIterationCount = 1
+    }
+
+    over "base_link" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-3.0502398e-16, -1.2057996, -0.75581044)
+        float3 physics:diagonalInertia = (390840.53, 391440.1, 759049.06)
+        float physics:mass = 139411.73
+        quatf physics:principalAxes = (0.9999858, 0.0053265197, 0, 0)
+
+        def Xform "collisions" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysxMeshMergeCollisionAPI"]
+            instanceable = true
+            prepend references = </colliders/base_link>
+        )
+        {
+            prepend rel collection:collisionmeshes:includes = </MathScavator9000_flat_SLDASM/base_link/collisions>
+            uniform token physics:approximation = "convexDecomposition"
+        }
+    }
+
+    over "base_chassis_link" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.0572241, -1.4306138, 0.65373456)
+        float3 physics:diagonalInertia = (52320.35, 26647.787, 69020.78)
+        float physics:mass = 17434.107
+        quatf physics:principalAxes = (0.9982401, -0.0074825836, 0.025929265, 0.05280493)
+
+        def Xform "collisions" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysxMeshMergeCollisionAPI"]
+            instanceable = true
+            prepend references = </colliders/base_chassis_link>
+        )
+        {
+            prepend rel collection:collisionmeshes:includes = </MathScavator9000_flat_SLDASM/base_chassis_link/collisions>
+            uniform token physics:approximation = "convexDecomposition"
+        }
+    }
+
+    over "joints"
+    {
+        def PhysicsRevoluteJoint "base_chassis_joint" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular", "PhysxJointAPI", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 87266.46
+            float drive:angular:physics:maxForce = 3000000
+            float drive:angular:physics:stiffness = 872664.6
+            float drive:angular:physics:targetPosition = 0
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </MathScavator9000_flat_SLDASM/base_link>
+            rel physics:body1 = </MathScavator9000_flat_SLDASM/base_chassis_link>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 456705
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -180.00041
+            float physics:upperLimit = 180.00041
+            float physxJoint:maxJointVelocity = 114.59155
+        }
+
+        def PhysicsRevoluteJoint "chassis_boom_joint" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular", "PhysxJointAPI", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 87266.46
+            float drive:angular:physics:maxForce = 3000000
+            float drive:angular:physics:stiffness = 872664.6
+            float drive:angular:physics:targetPosition = 0
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "X"
+            rel physics:body0 = </MathScavator9000_flat_SLDASM/base_chassis_link>
+            rel physics:body1 = </MathScavator9000_flat_SLDASM/chassis_boom_link>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 417139.16
+            point3f physics:localPos0 = (0, -0.017409, 0.59759)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -31.999691
+            float physics:upperLimit = 71.132706
+            float physxJoint:maxJointVelocity = 114.59155
+        }
+
+        def PhysicsRevoluteJoint "boom_stick_joint" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular", "PhysxJointAPI", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 87266.46
+            float drive:angular:physics:maxForce = 3000000
+            float drive:angular:physics:stiffness = 872664.6
+            float drive:angular:physics:targetPosition = 0
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "X"
+            rel physics:body0 = </MathScavator9000_flat_SLDASM/chassis_boom_link>
+            rel physics:body1 = </MathScavator9000_flat_SLDASM/boom_stick_link>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 455014.22
+            point3f physics:localPos0 = (0, 6.24, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -46.862217
+            float physics:upperLimit = 61.99976
+            float physxJoint:maxJointVelocity = 114.59155
+        }
+
+        def PhysicsRevoluteJoint "stick_bucket_joint" (
+            prepend apiSchemas = ["PhysicsJointStateAPI:angular", "PhysxJointAPI", "PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 87266.46
+            float drive:angular:physics:maxForce = 3000000
+            float drive:angular:physics:stiffness = 872664.6
+            float drive:angular:physics:targetPosition = 0
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "X"
+            rel physics:body0 = </MathScavator9000_flat_SLDASM/boom_stick_link>
+            rel physics:body1 = </MathScavator9000_flat_SLDASM/stick_bucket_link>
+            float physics:breakForce = 3.4028235e38
+            float physics:breakTorque = 3.4028235e38
+            float physics:JointEquivalentInertia = 86116.445
+            point3f physics:localPos0 = (0, -0.0091425, -2.9796)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0, 0, 0, 1)
+            quatf physics:localRot1 = (0, 0, 0, 1)
+            float physics:lowerLimit = -129.99838
+            float physics:upperLimit = 0
+            float physxJoint:maxJointVelocity = 114.59155
+        }
+    }
+
+    over "chassis_boom_link" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.0039527337, 2.9663358, 1.1842172)
+        float3 physics:diagonalInertia = (22079.174, 2924.4924, 19740.77)
+        float physics:mass = 7226.514
+        quatf physics:principalAxes = (0.99930763, -0.03720602, 0, 0)
+
+        def Xform "collisions" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysxMeshMergeCollisionAPI"]
+            instanceable = true
+            prepend references = </colliders/chassis_boom_link>
+        )
+        {
+            prepend rel collection:collisionmeshes:includes = </MathScavator9000_flat_SLDASM/chassis_boom_link/collisions>
+            uniform token physics:approximation = "convexDecomposition"
+        }
+    }
+
+    over "boom_stick_link" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.0039527453, 0.19062306, -1.0723372)
+        float3 physics:diagonalInertia = (3745.73, 3606.9736, 196.87607)
+        float physics:mass = 3327.8896
+        quatf physics:principalAxes = (0.99777126, -0.06672882, 0, 0)
+
+        def Xform "collisions" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysxMeshMergeCollisionAPI"]
+            instanceable = true
+            prepend references = </colliders/boom_stick_link>
+        )
+        {
+            prepend rel collection:collisionmeshes:includes = </MathScavator9000_flat_SLDASM/boom_stick_link/collisions>
+            uniform token physics:approximation = "convexDecomposition"
+        }
+    }
+
+    over "stick_bucket_link" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.0037527457, -1.0269979, -0.24527328)
+        float3 physics:diagonalInertia = (3257.0034, 1640.7458, 3100.8552)
+        float physics:mass = 5119.5107
+        quatf physics:principalAxes = (0.96484536, -0.26281825, 0, 0)
+
+        def Xform "collisions" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysxMeshMergeCollisionAPI"]
+            instanceable = true
+            prepend references = </colliders/stick_bucket_link>
+        )
+        {
+            prepend rel collection:collisionmeshes:includes = </MathScavator9000_flat_SLDASM/stick_bucket_link/collisions>
+            uniform token physics:approximation = "convexDecomposition"
+        }
+    }
+}
+
+over "colliders"
+{
+    def PhysicsCollisionGroup "robotCollisionGroup"
+    {
+        prepend rel collection:colliders:includes = </MathScavator9000_flat_SLDASM>
+    }
+
+    def PhysicsCollisionGroup "collidersCollisionGroup"
+    {
+        prepend rel collection:colliders:includes = </colliders>
+        prepend rel physics:filteredGroups = </colliders/robotCollisionGroup>
+    }
+}
+

@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Excavator Teleoperation</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --orange:#ff7a18;
+      --cyan:#41d9ff;
+      --green:#4ed68a;
+      --panel:rgba(10,16,22,.92);
+      --muted:#94a4af;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#070a0e; color:#edf4f8; font:14px system-ui,sans-serif; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:10px 16px; background:#101820; border-bottom:1px solid #263440; }
+    h1 { margin:0; font-size:17px; letter-spacing:.04em; }
+    #status { color:#ffcb55; }
+    main { display:grid; grid-template-columns:minmax(480px,1fr) 350px; gap:12px; padding:12px; }
+    .video-shell { position:relative; aspect-ratio:16/9; display:grid; place-items:center; background:#020304; border:1px solid #263440; border-radius:8px; overflow:hidden; }
+    #camera { width:100%; height:100%; object-fit:contain; image-rendering:auto; }
+    .badge { position:absolute; top:12px; left:12px; padding:6px 9px; border-radius:4px; background:var(--panel); font-weight:700; }
+    .contact-badge { position:absolute; left:12px; bottom:12px; padding:7px 10px; border-radius:4px; color:#fff; font-weight:750; letter-spacing:.04em; }
+    .contact-badge.soil { background:#8b5a2b; }
+    .contact-badge.collision { background:#c52222; }
+    .contact-badge.hidden { display:none; }
+    #collision-gate-warning {
+      position:absolute;
+      z-index:4;
+      left:50%;
+      top:58px;
+      width:max-content;
+      max-width:calc(100% - 32px);
+      transform:translateX(-50%);
+      padding:10px 14px;
+      border:2px solid #ff7777;
+      border-radius:5px;
+      color:#fff;
+      background:rgba(168,15,15,.94);
+      box-shadow:0 0 0 3px rgba(255,45,45,.22);
+      font-weight:850;
+      letter-spacing:.055em;
+      text-align:center;
+    }
+    #collision-gate-warning[hidden] { display:none; }
+    .stream-label { position:absolute; top:12px; right:12px; padding:5px 8px; border-radius:4px; background:var(--panel); color:var(--muted); font-size:12px; }
+    #recording.on { color:#fff; background:#a71919; }
+    aside { padding:14px; background:var(--panel); border:1px solid #263440; border-radius:8px; }
+    h2 { margin:0 0 12px; font-size:14px; color:#aab9c4; text-transform:uppercase; letter-spacing:.12em; }
+    h2:not(:first-child) { margin-top:18px; }
+    .gauge { margin:0 0 13px; }
+    .gauge-label { display:flex; justify-content:space-between; gap:10px; margin-bottom:5px; }
+    .track { height:15px; background:#18232c; border:1px solid #30404c; border-radius:3px; overflow:hidden; }
+    .fill { width:0; height:100%; background:linear-gradient(90deg,var(--cyan),var(--orange)); transition:width .12s linear; }
+    .delivered .fill { background:linear-gradient(90deg,var(--cyan),var(--green)); }
+    .spillage .fill { background:linear-gradient(90deg,#e4cd45,var(--orange),#d42f2f); }
+    .metric-note { margin:-7px 0 12px; color:var(--muted); font-size:12px; line-height:1.35; }
+    #collection-panel { margin:0 0 16px; padding:11px; background:#080d12; border:1px solid #30404c; border-radius:6px; }
+    #collection-panel[hidden] { display:none; }
+    .collection-line { display:flex; justify-content:space-between; gap:12px; margin-bottom:7px; }
+    .collection-track { height:19px; overflow:hidden; background:#18232c; border:1px solid #30404c; border-radius:4px; }
+    #collection-fill { height:100%; width:0; background:linear-gradient(90deg,var(--cyan),var(--green)); transition:width .2s ease; }
+    #collection-detail { margin-top:7px; color:var(--muted); font-size:12px; line-height:1.35; }
+    #latest-rejection { margin-top:10px; padding:9px 10px; color:#ffd9d9; background:rgba(129,18,18,.30); border:1px solid #a83a3a; border-radius:5px; }
+    #latest-rejection[hidden] { display:none; }
+    #latest-rejection strong { display:block; margin-bottom:5px; color:#ff8f8f; font-size:12px; letter-spacing:.06em; }
+    #rejection-reasons { margin:0; padding-left:18px; line-height:1.45; }
+    #rejection-metrics { margin-top:6px; color:#d9b8b8; font:11px ui-monospace,Consolas,monospace; line-height:1.45; }
+    .twin-views { display:grid; gap:8px; }
+    .twin-view { position:relative; margin:0; aspect-ratio:16/9; overflow:hidden; background:#080d12; border:1px solid #30404c; border-radius:5px; }
+    .twin-view img { display:block; width:100%; height:100%; object-fit:contain; }
+    .twin-warmup { position:absolute; inset:0; display:grid; place-items:center; color:#aab9c4; background:#080d12; font:700 11px system-ui,sans-serif; letter-spacing:.08em; }
+    .twin-view.ready .twin-warmup { display:none; }
+    .twin-view figcaption { position:absolute; left:6px; bottom:5px; padding:2px 5px; border-radius:3px; background:rgba(8,13,18,.78); color:#dce8ee; font:700 10px system-ui,sans-serif; letter-spacing:.08em; }
+    #joint-values { display:grid; grid-template-columns:1fr auto; gap:5px 16px; margin-top:8px; padding:8px 10px; background:#080d12; border:1px solid #30404c; border-radius:5px; font:12px ui-monospace,Consolas,monospace; }
+    #joint-values span:nth-child(odd) { color:#aab9c4; }
+    .twin-note { margin:6px 0 0; color:var(--muted); font-size:11px; text-align:right; }
+    #imu { color:var(--muted); line-height:1.6; }
+    .legend { grid-column:1/-1; padding:10px 14px; background:#101820; border:1px solid #263440; border-radius:8px; color:#c5d0d7; line-height:1.65; text-align:center; }
+    .legend kbd { display:inline-block; min-width:24px; padding:1px 5px; color:#fff; background:#1c2a34; border:1px solid #40515e; border-radius:4px; font:600 12px system-ui,sans-serif; }
+    .legend .sep { padding:0 7px; color:#536673; }
+    @media (max-width:900px) {
+      main { grid-template-columns:1fr; }
+      .video-shell { min-height:280px; }
+    }
+  </style>
+</head>
+<body>
+  <header><h1>EXCAVATOR &middot; CAB TELEOP</h1><span id="status">connecting</span></header>
+  <main>
+    <section class="video-shell">
+      <img id="camera" src="/stream.mjpg" alt="Cab RGB camera stream">
+      <div id="recording" class="badge">STANDBY &middot; DIG</div>
+      <div id="contact-status" class="contact-badge hidden"></div>
+      <div id="collision-gate-warning" role="alert" aria-live="assertive" hidden></div>
+      <div class="stream-label">960&times;540 &middot; continuous stream</div>
+    </section>
+    <aside>
+      <section id="collection-panel" hidden>
+        <div class="collection-line"><strong>EXPERT DATASET</strong><b id="collection-count">0 / 0</b></div>
+        <div class="collection-track"><div id="collection-fill"></div></div>
+        <div id="collection-detail">Ready</div>
+        <section id="latest-rejection" hidden>
+          <strong>LATEST ATTEMPT REJECTED</strong>
+          <ul id="rejection-reasons"></ul>
+          <div id="rejection-metrics"></div>
+        </section>
+      </section>
+      <h2>Actuator load telemetry</h2>
+      <div id="gauges"></div>
+      <div class="metric-note">Display only; hydraulic pressure/flow limits are disabled in game-control mode.</div>
+      <h2>Bucket load</h2>
+      <div id="bucket-gauges"></div>
+      <h2>Cycle metrics</h2>
+      <div id="cycle-gauges"></div>
+      <div class="metric-note">Delivered = material currently retained in the truck bed.</div>
+      <div class="metric-note">Starts at carry: material remaining in the bucket is accounted for until the episode ends.</div>
+      <h2 id="twin-heading" hidden>External camera views</h2>
+      <div id="twin-views" class="twin-views" hidden>
+        <figure id="side-view" class="twin-view" hidden>
+          <img data-src="/twin_side.jpg" alt="Live exact excavator model from the side">
+          <div class="twin-warmup">RTX SIDE CAMERA WARMING UP&hellip;</div>
+          <figcaption>LIVE EXTERNAL &middot; SIDE</figcaption>
+        </figure>
+        <figure id="top-view" class="twin-view" hidden>
+          <img data-src="/twin_top.jpg" alt="Live exact excavator model from above">
+          <div class="twin-warmup">RTX OVERHEAD CAMERA WARMING UP&hellip;</div>
+          <figcaption>LIVE EXTERNAL &middot; OVERHEAD</figcaption>
+        </figure>
+      </div>
+      <div id="joint-values" aria-label="Actual simulated joint angles"></div>
+      <div id="twin-note" class="twin-note" hidden>Live Isaac renderer &middot; same physical articulation</div>
+      <h2>Inertial state</h2>
+      <div id="imu"></div>
+    </aside>
+    <section class="legend" aria-label="Keyboard controls">
+      <kbd>A</kbd>/<kbd>D</kbd> swing <span class="sep">|</span>
+      <kbd>W</kbd> boom up / <kbd>S</kbd> boom down <span class="sep">|</span>
+      <kbd>Q</kbd>/<kbd>E</kbd> stick <span class="sep">|</span>
+      <kbd>F</kbd>/<kbd>R</kbd> bucket <span class="sep">|</span>
+      <kbd>Shift</kbd> fast &middot; <kbd>Ctrl</kbd> fine<br>
+      <kbd>T</kbd> start/finish recording <span class="sep">|</span>
+      <kbd>X</kbd> reset/discard <span class="sep">|</span>
+      <kbd>1</kbd> dig &middot; <kbd>2</kbd> carry &middot; <kbd>3</kbd> dump &middot; <kbd>4</kbd> return <span class="sep">|</span>
+      <kbd>Esc</kbd> stop
+    </section>
+  </main>
+  <script>
+    const held = new Set();
+    const motionKeys = ['A','D','W','S','UP','DOWN','Q','E','F','R','SHIFT','CTRL'];
+    const keyName = event => ({ArrowUp:'UP',ArrowDown:'DOWN',Shift:'SHIFT',Control:'CTRL'})[event.key] || event.key.toUpperCase();
+    const commandKey = {T:'record',X:'reset','1':'dig','2':'carry','3':'dump','4':'return',Escape:'stop'};
+
+    const clientId = globalThis.crypto?.randomUUID?.() ||
+      `page-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    let nextInputSequence = 0;
+    let controlRequestInFlight = false;
+    let inputDirty = true;
+    const commandQueue = [];
+
+    function startSnapshotLoop(image, path) {
+      const now = Date.now();
+      const lastAttempt = Number(image.dataset.lastSnapshotAttempt || 0);
+      if (image.dataset.snapshotStarted && now - lastAttempt < 2500) return;
+
+      const generation = Number(image.dataset.snapshotGeneration || 0) + 1;
+      image.dataset.snapshotGeneration = String(generation);
+      image.dataset.snapshotStarted = 'true';
+      image.dataset.snapshotPath = path;
+      const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+      const refresh = async () => {
+        if (Number(image.dataset.snapshotGeneration) !== generation) return;
+        const figure = image.closest('figure');
+        if (!figure || figure.hidden || document.hidden) {
+          image.dataset.lastSnapshotAttempt = String(Date.now());
+          await delay(250);
+          refresh();
+          return;
+        }
+
+        image.dataset.lastSnapshotAttempt = String(Date.now());
+        const requestAbort = new AbortController();
+        const requestTimeout = setTimeout(() => requestAbort.abort(), 2000);
+        try {
+          const response = await fetch(
+            `${path}?session=${encodeURIComponent(clientId)}&frame=${Date.now()}`,
+            {cache:'no-store', signal:requestAbort.signal}
+          );
+          if (!response.ok) throw new Error(`snapshot ${response.status}`);
+          const blob = await response.blob();
+          if (Number(image.dataset.snapshotGeneration) !== generation) return;
+          const objectUrl = URL.createObjectURL(blob);
+          const previousUrl = image.dataset.objectUrl;
+          image.src = objectUrl;
+          image.dataset.objectUrl = objectUrl;
+          image.dataset.lastSnapshotFrame = String(Date.now());
+          if (previousUrl) URL.revokeObjectURL(previousUrl);
+          await delay(100);
+        } catch (_) {
+          await delay(500);
+        } finally {
+          clearTimeout(requestTimeout);
+        }
+        refresh();
+      };
+      refresh();
+    }
+
+    function send(command='') {
+      inputDirty = true;
+      if (command) commandQueue.push(command);
+      flushControls();
+    }
+
+    async function flushControls() {
+      if (controlRequestInFlight) return;
+      controlRequestInFlight = true;
+      try {
+        while (inputDirty || commandQueue.length) {
+          inputDirty = false;
+          const command = commandQueue.shift() || '';
+          const payload = {
+            pressed:[...held],
+            command,
+            client_id:clientId,
+            sequence:++nextInputSequence,
+          };
+          const requestAbort = new AbortController();
+          const requestTimeout = setTimeout(() => requestAbort.abort(), 250);
+          try {
+            const response = await fetch('/api/control', {
+              method:'POST',
+              headers:{'Content-Type':'application/json'},
+              body:JSON.stringify(payload),
+              cache:'no-store',
+              keepalive:true,
+              signal:requestAbort.signal,
+            });
+            if (!response.ok) throw new Error(`control ${response.status}`);
+          } catch (_) {
+            // Never let one stalled request block a later key-release packet.
+            inputDirty = true;
+            await new Promise(resolve => setTimeout(resolve, 25));
+          } finally {
+            clearTimeout(requestTimeout);
+          }
+        }
+      } finally {
+        controlRequestInFlight = false;
+        if (inputDirty || commandQueue.length) queueMicrotask(flushControls);
+      }
+    }
+
+    addEventListener('keydown', event => {
+      const command = commandKey[event.key] || commandKey[event.key.toUpperCase()];
+      if (command && !event.repeat) send(command);
+      const key = keyName(event);
+      if (motionKeys.includes(key)) {
+        held.add(key);
+        event.preventDefault();
+        send();
+      }
+    });
+    addEventListener('keyup', event => { held.delete(keyName(event)); send(); });
+    addEventListener('blur', () => { held.clear(); send(); });
+    addEventListener('pagehide', () => { held.clear(); send(); });
+    addEventListener('visibilitychange', () => {
+      if (document.hidden) { held.clear(); send(); }
+    });
+    setInterval(() => send(), 100);
+
+    function gauge(root, id, label, value, max, display, className='') {
+      let node = document.getElementById(id);
+      if (!node) {
+        node = document.createElement('div');
+        node.id = id;
+        node.className = `gauge ${className}`;
+        node.innerHTML = '<div class="gauge-label"><span></span><b></b></div><div class="track"><div class="fill"></div></div>';
+        root.appendChild(node);
+      }
+      node.querySelector('span').textContent = label;
+      node.querySelector('b').textContent = display;
+      const percent = max > 0 ? 100 * Number(value || 0) / max : 0;
+      node.querySelector('.fill').style.width = `${Math.min(100,Math.max(0,percent))}%`;
+    }
+
+    function renderJointValues(rawJoints) {
+      const joints = [0,1,2,3].map(index => Number(rawJoints?.[index] || 0));
+      const root = document.getElementById('joint-values');
+      root.replaceChildren();
+      ['Swing','Boom','Stick','Bucket'].forEach((name,index) => {
+        const label = document.createElement('span');
+        const value = document.createElement('b');
+        const degrees = 180 * joints[index] / Math.PI;
+        label.textContent = name;
+        value.textContent = `${degrees >= 0 ? '+' : ''}${degrees.toFixed(1)}\u00b0`;
+        root.append(label,value);
+      });
+    }
+
+    let stateFailures = 0;
+    let stateRequestInFlight = false;
+    async function update() {
+      if (stateRequestInFlight) return;
+      stateRequestInFlight = true;
+      const requestAbort = new AbortController();
+      const requestTimeout = setTimeout(() => requestAbort.abort(), 500);
+      try {
+        const response = await fetch('/api/state', {cache:'no-store', signal:requestAbort.signal});
+        if (!response.ok) throw new Error(`state ${response.status}`);
+        const state = await response.json();
+        stateFailures = 0;
+        const activeKeys = state.active_keys || [];
+        const inputAge = Number(state.input_age_ms || 0);
+        document.getElementById('status').textContent = state.input_alive
+          ? `controls online \u00b7 ${inputAge.toFixed(0)} ms${activeKeys.length ? ` \u00b7 ${activeKeys.join('+')}` : ''}`
+          : 'dead-man idle';
+        const badge = document.getElementById('recording');
+        badge.textContent = `${state.recording ? 'RECORDING' : 'STANDBY'} \u00b7 ${(state.phase || 'dig').toUpperCase()}`;
+        badge.classList.toggle('on', !!state.recording);
+        const collectionPanel = document.getElementById('collection-panel');
+        collectionPanel.hidden = !state.collection_enabled;
+        if (state.collection_enabled) {
+          const successes = Number(state.collection_successes || 0);
+          const target = Math.max(Number(state.collection_target || 0), 1);
+          const attempts = Number(state.collection_attempts || 0);
+          const failures = Number(state.collection_failures || 0);
+          document.getElementById('collection-count').textContent = `${successes} / ${target}`;
+          document.getElementById('collection-fill').style.width = `${Math.min(100,100 * successes / target)}%`;
+          document.getElementById('collection-detail').textContent =
+            `Attempts ${attempts} \u00b7 rejected ${failures} \u00b7 ${state.collection_last_result || 'ready'}`;
+
+          const rejection = document.getElementById('latest-rejection');
+          const rejected = state.collection_last_outcome === 'rejected';
+          rejection.hidden = !rejected;
+          if (rejected) {
+            const reasons = Array.isArray(state.collection_rejection_reasons)
+              ? state.collection_rejection_reasons : ['quality gate failed'];
+            const reasonList = document.getElementById('rejection-reasons');
+            reasonList.replaceChildren();
+            reasons.forEach(reason => {
+              const item = document.createElement('li');
+              item.textContent = String(reason);
+              reasonList.appendChild(item);
+            });
+
+            const quality = state.collection_last_quality || {};
+            const metrics = [];
+            const hasFinite = value => value !== null && value !== undefined && Number.isFinite(Number(value));
+            if (hasFinite(quality.retention_ratio)) {
+              metrics.push(`retained ${(100 * Number(quality.retention_ratio)).toFixed(1)}%`);
+            }
+            if (hasFinite(quality.spillage_ratio)) {
+              metrics.push(`spillage ${(100 * Number(quality.spillage_ratio)).toFixed(1)}%`);
+            }
+            if (hasFinite(quality.bucket_load_reference_kg)) {
+              metrics.push(`bucket ${Number(quality.bucket_load_reference_kg).toFixed(0)} kg`);
+            }
+            if (hasFinite(quality.retained_bed_mass_kg)) {
+              metrics.push(`bed ${Number(quality.retained_bed_mass_kg).toFixed(0)} kg`);
+            }
+            if (hasFinite(quality.min_success_delivered_mass_kg)) {
+              metrics.push(`required ${Number(quality.min_success_delivered_mass_kg).toFixed(0)} kg`);
+            }
+            if (hasFinite(quality.peak_bed_count)) {
+              metrics.push(`bed peak ${Number(quality.peak_bed_count)}`);
+            }
+            if (hasFinite(quality.collision_steps)) {
+              metrics.push(`collision steps ${Number(quality.collision_steps)}`);
+            }
+            if (hasFinite(quality.duration_s)) {
+              metrics.push(`duration ${Number(quality.duration_s).toFixed(1)} s`);
+            }
+            document.getElementById('rejection-metrics').textContent = metrics.join(' \u00b7 ');
+          }
+        }
+        const contact = document.getElementById('contact-status');
+        contact.className = 'contact-badge hidden';
+        if (!state.truck_collision && state.ground_or_soil_contact) {
+          contact.textContent = 'GROUND / SOIL CONTACT';
+          contact.className = 'contact-badge soil';
+        }
+        const collisionGateWarning = document.getElementById('collision-gate-warning');
+        const collisionGateFailed =
+          !!state.collision_gate_enabled && !!state.recording && !!state.attempt_collision_gate_failed;
+        collisionGateWarning.hidden = !collisionGateFailed;
+        if (collisionGateFailed) {
+          collisionGateWarning.textContent = 'TRUCK COLLISION \u2014 ATTEMPT WILL BE REJECTED';
+        }
+
+        const pressure = state.pressure_proxy_bar || [0,0,0];
+        const pressureMaxRaw = state.pressure_proxy_max_bar || [350,400,400];
+        const pressureMax = Array.isArray(pressureMaxRaw) ? pressureMaxRaw : [pressureMaxRaw,pressureMaxRaw,pressureMaxRaw];
+        const pressureRoot = document.getElementById('gauges');
+        ['Boom pressure proxy','Stick pressure proxy','Bucket pressure proxy'].forEach((label,index) => {
+          gauge(pressureRoot, `pressure-${index}`, label, pressure[index], pressureMax[index], `${Number(pressure[index] || 0).toFixed(1)} bar`);
+        });
+
+        const bucketRoot = document.getElementById('bucket-gauges');
+        const bucketMass = Number(state.bucket_mass_kg || 0);
+        const reactionKn = Number(state.bucket_reaction_force_n || 0) / 1000;
+        gauge(bucketRoot, 'bucket-mass', 'Bucket load', bucketMass, state.bucket_mass_ref_kg || 5000, `${bucketMass.toFixed(0)} kg`);
+        gauge(bucketRoot, 'bucket-reaction', 'Bucket reaction load', reactionKn, (state.bucket_force_ref_n || 1000000) / 1000, `${reactionKn.toFixed(1)} kN`);
+
+        const cycleRoot = document.getElementById('cycle-gauges');
+        const delivered = Number(state.delivered_mass_kg || 0);
+        const spillReady = !!state.recording && !!state.acceptance_spillage_ready;
+        const spillRatio = spillReady ? Number(state.acceptance_spillage_ratio || 0) : 0;
+        gauge(cycleRoot, 'delivered', 'Delivered material', delivered, state.bucket_mass_ref_kg || 5000, `${delivered.toFixed(0)} kg`, 'delivered');
+        gauge(
+          cycleRoot,
+          'spillage',
+          'Spillage ratio',
+          spillRatio,
+          1,
+          spillReady ? `${(100 * spillRatio).toFixed(1)} %` : 'pending until carry',
+          'spillage'
+        );
+
+        renderJointValues(state.joint_pos_rad);
+
+        const sideEnabled = !!state.side_view_enabled;
+        const topEnabled = !!state.top_view_enabled;
+        const externalViewsEnabled = sideEnabled || topEnabled;
+        document.getElementById('twin-heading').hidden = !externalViewsEnabled;
+        document.getElementById('twin-views').hidden = !externalViewsEnabled;
+        const sideView = document.getElementById('side-view');
+        const topView = document.getElementById('top-view');
+        sideView.hidden = !sideEnabled;
+        topView.hidden = !topEnabled;
+        sideView.classList.toggle('ready', !!state.side_view_ready);
+        topView.classList.toggle('ready', !!state.top_view_ready);
+        document.getElementById('twin-note').hidden = !externalViewsEnabled;
+        if (externalViewsEnabled) {
+          document.querySelectorAll('#twin-views figure:not([hidden]) img[data-src]').forEach(image => {
+            startSnapshotLoop(image, image.dataset.src);
+          });
+        }
+
+        const accel = state.imu_lin_acc_b || [0,0,0];
+        const gyro = state.imu_ang_vel_b || [0,0,0];
+        document.getElementById('imu').textContent = `IMU accel [m/s\u00b2] ${accel.map(value => value.toFixed(2)).join(', ')} \u00b7 gyro [rad/s] ${gyro.map(value => value.toFixed(2)).join(', ')} \u00b7 stones ${state.grain_count || 0}`;
+      } catch (_) {
+        stateFailures += 1;
+        if (stateFailures >= 5) document.getElementById('status').textContent = 'simulator offline';
+      } finally {
+        clearTimeout(requestTimeout);
+        stateRequestInFlight = false;
+      }
+    }
+    setInterval(update, 150);
+    update();
+
+    const camera = document.getElementById('camera');
+    camera.addEventListener('error', () => {
+      camera.removeAttribute('src');
+      setTimeout(() => { camera.src = `/stream.mjpg?retry=${Date.now()}`; }, 1000);
+    });
+  </script>
+</body>
+</html>

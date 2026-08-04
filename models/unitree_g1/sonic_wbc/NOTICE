@@ -1,0 +1,6 @@
+Licensed by NVIDIA Corporation under the NVIDIA Open Model License
+
+The included balance.npz and walk.npz files are exported weights for the
+NVIDIA GR00T/SONIC decoupled whole-body controller.
+
+License: ../../../third_party_licenses/NVIDIA-Open-Model-License.txt

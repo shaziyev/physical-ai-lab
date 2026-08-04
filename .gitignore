@@ -1,0 +1,69 @@
+# Python and tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Runtime output
+*.log
+*.err
+*.pid
+*.partial
+*.tfevents.*
+/artifacts/
+**/logs/
+**/__pycache__/
+
+# Runtime evaluation output. The teacher's selected, curated benchmark
+# summaries remain tracked outside these ignored paths.
+models/**/eval/live_demo/
+models/mathscavator9000/student_vla_pi05/eval/
+
+# Generated training runs. The selected teacher run is explicitly retained.
+models/mathscavator9000/teacher_bc_transformer/runs/*
+!models/mathscavator9000/teacher_bc_transformer/runs/bc_xfmr_mimic500_return_complete_v4_canonical_left_rw15/
+!models/mathscavator9000/teacher_bc_transformer/runs/bc_xfmr_mimic500_return_complete_v4_canonical_left_rw15/20260726084024/
+!models/mathscavator9000/teacher_bc_transformer/runs/bc_xfmr_mimic500_return_complete_v4_canonical_left_rw15/20260726084024/config.json
+!models/mathscavator9000/teacher_bc_transformer/runs/bc_xfmr_mimic500_return_complete_v4_canonical_left_rw15/20260726084024/models/
+!models/mathscavator9000/teacher_bc_transformer/runs/bc_xfmr_mimic500_return_complete_v4_canonical_left_rw15/20260726084024/models/model_epoch_1600.pth
+models/mathscavator9000/student_bc_transformer/runs/
+
+# Full VLA artifacts are staged locally for publication to an artifact host,
+# not committed to ordinary Git history. Their manifests and small samples are
+# tracked. The deployment checkpoint is about 5.9 GiB and the source HDF5 is
+# about 32.2 GiB.
+models/mathscavator9000/student_vla_pi05/checkpoints/
+datasets/mathscavator9000/work/
+datasets/mathscavator9000/curated/multimodal_perception/teacher_labeled_loading_cycles_525/teacher_labeled_loading_cycles_525.hdf5
+
+# New local datasets are ignored by default. Curated teaching datasets and
+# inspection samples below are explicitly retained.
+*.hdf5
+*.h5
+!datasets/mathscavator9000/curated/privileged_state/isaac_mimic_loading_cycles_500/isaac_mimic_loading_cycles_500.hdf5
+!datasets/mathscavator9000/curated/privileged_state/isaac_mimic_loading_cycles_500/inspection_sample_4episodes.hdf5
+!datasets/mathscavator9000/curated/multimodal_perception/teacher_labeled_loading_cycles_525/inspection_sample_2episodes_8frames.hdf5
+
+# Generated media is ignored; curated examples under media/ are retained.
+*.mp4
+!media/end_to_end_autonomous_excavation_and_hauling_mission.mp4
+!media/unreal_engine_sim2sim_autonomous_excavator_and_g1.mp4
+!media/replicator/teacher_excavation_golden_hour.mp4
+!media/replicator/teacher_excavation_overcast.mp4
+/media/assets/
+
+# Generated GIF build metadata; the published GIFs remain tracked.
+gif_manifest.json
+*_gif_manifest.json
+
+# Atomic writes
+.*.tmp
+*.tmp

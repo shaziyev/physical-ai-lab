@@ -1,0 +1,48 @@
+{
+  "updated_at": "2026-07-25T15:46:55",
+  "target_successes": 60,
+  "successful_episodes": 40,
+  "failed_attempts": 30,
+  "completed_attempts": 70,
+  "last_result": "saved episode 0040",
+  "last_outcome": "saved",
+  "last_rejection_reasons": [],
+  "last_quality": {
+    "bucket_load_reference_kg": 954.32080078125,
+    "retained_bed_mass_kg": 972.6715087890625,
+    "retention_ratio": 1.0,
+    "spillage_ratio": 0.0,
+    "peak_bed_count": 30,
+    "min_success_delivered_mass_kg": 500.0,
+    "success_metric_schema_version": 2,
+    "success_metric": "final_retained_bed_mass_kg",
+    "collision_steps": 5,
+    "truck_collision_detected": true,
+    "collision_gate_enabled": false,
+    "minimum_truck_clearance_m": 0.0008935928344726562,
+    "collision_clearance_threshold_m": 0.03,
+    "max_collision_steps_allowed": 0,
+    "collision_detector": "physx_bucket_truck_contact_or_geometry_envelope_v3",
+    "duration_s": 17.6,
+    "finite_telemetry": true,
+    "load_reference_source": "dig_to_carry_transition"
+  },
+  "current_scene": {
+    "truck_side": "left",
+    "truck_lateral_offset_m": 0.36439991736006483,
+    "truck_longitudinal_offset_m": -0.34892413016367546,
+    "truck_yaw_deg": 4.225152773359541,
+    "truck_translation_m": [
+      -7.524399757385254,
+      -6.468924045562744,
+      0.0
+    ],
+    "dump_point_m": [
+      -5.674346446990967,
+      -4.9083781242370605,
+      5.400000095367432
+    ],
+    "ramp_elevation_m": 1.101420982794549
+  },
+  "complete": false
+}

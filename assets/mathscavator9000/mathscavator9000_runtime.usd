@@ -1,0 +1,113 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary SimReady_Metadata = {
+        }
+        string asset_name = "mathscavator9000_runtime"
+        string asset_type = "robot"
+        string source_file = "mathscavator9000.usd"
+        string usd_date_generated = "2026-08-01"
+    }
+    defaultPrim = "MathScavator9000_flat_SLDASM"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def "MathScavator9000_flat_SLDASM" (
+    prepend apiSchemas = ["IsaacRobotAPI"]
+    kind = "component"
+    prepend references = @./mathscavator9000.usd@
+)
+{
+    custom rel isaac:physics:robotJoints
+    prepend rel isaac:physics:robotJoints = [
+        </MathScavator9000_flat_SLDASM/root_joint>,
+        </MathScavator9000_flat_SLDASM/joints/base_chassis_joint>,
+        </MathScavator9000_flat_SLDASM/joints/chassis_boom_joint>,
+        </MathScavator9000_flat_SLDASM/joints/boom_stick_joint>,
+        </MathScavator9000_flat_SLDASM/joints/stick_bucket_joint>,
+    ]
+    custom rel isaac:physics:robotLinks
+    prepend rel isaac:physics:robotLinks = [
+        </MathScavator9000_flat_SLDASM/base_link>,
+        </MathScavator9000_flat_SLDASM/base_chassis_link>,
+        </MathScavator9000_flat_SLDASM/chassis_boom_link>,
+        </MathScavator9000_flat_SLDASM/boom_stick_link>,
+        </MathScavator9000_flat_SLDASM/stick_bucket_link>,
+    ]
+    token isaac:robotType = "Manipulator"
+
+    over "base_chassis_link" (
+        prepend apiSchemas = ["IsaacLinkAPI"]
+    )
+    {
+    }
+
+    over "stick_bucket_link" (
+        prepend apiSchemas = ["IsaacLinkAPI"]
+    )
+    {
+        over "collisions" (
+            prepend apiSchemas = ["PhysicsMeshCollisionAPI", "PhysxSDFMeshCollisionAPI", "PhysxCollisionAPI"]
+            instanceable = false
+        )
+        {
+            uniform token physics:approximation = "sdf"
+            float physxCollision:contactOffset = 0.03
+            float physxCollision:restOffset = 0
+            uniform int physxSDFMeshCollision:sdfResolution = 256
+        }
+    }
+
+    over "base_link" (
+        prepend apiSchemas = ["IsaacLinkAPI"]
+    )
+    {
+    }
+
+    over "chassis_boom_link" (
+        prepend apiSchemas = ["IsaacLinkAPI"]
+    )
+    {
+    }
+
+    over "boom_stick_link" (
+        prepend apiSchemas = ["IsaacLinkAPI"]
+    )
+    {
+    }
+
+    over "root_joint" (
+        prepend apiSchemas = ["IsaacJointAPI"]
+    )
+    {
+    }
+
+    over "joints"
+    {
+        over "base_chassis_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "chassis_boom_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "boom_stick_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "stick_bucket_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+    }
+}
+

@@ -1,0 +1,11 @@
+Physical AI Lab
+Copyright 2026 Serge Haziyev
+
+Unless otherwise noted, original source code, documentation, generated dataset
+annotations and trajectories, and project-trained model artifacts in this
+repository are licensed under the Apache License, Version 2.0.
+
+Third-party assets, model weights, datasets, and components carrying separate
+notices are not relicensed under the project license. Their attribution and
+license terms are documented in THIRD_PARTY_NOTICES.md and the
+third_party_licenses directory.

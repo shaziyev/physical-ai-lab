@@ -1,0 +1,26 @@
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E402"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["E501"]
+
+[tool.ruff.format]
+line-ending = "lf"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--import-mode=importlib", "--strict-config", "--strict-markers"]
+markers = [
+    "artifact_full: requires a full externally distributed dataset or checkpoint",
+    "network: opens a loopback network listener",
+    "requires_opencv: requires OpenCV",
+    "requires_torch: requires PyTorch and, where noted, TorchVision",
+    "sim: launches Isaac Sim or PhysX",
+    "slow: deterministic test that is intentionally excluded from the fast core suite",
+    "usd: requires pxr and repository USD assets",
+]

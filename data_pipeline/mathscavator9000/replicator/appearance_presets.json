@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "geometry_contract": "appearance_only",
+  "camera": {
+    "position_m": [13.5, -21.0, 10.0],
+    "target_m": [0.0, 0.0, 4.5],
+    "focal_length_mm": 22.0,
+    "clipping_range_m": [0.1, 250.0]
+  },
+  "presets": {
+    "golden_hour": {
+      "title": "GOLDEN HOUR",
+      "description": "Warm low-angle key light with a softly amber environment.",
+      "dome": {
+        "intensity": 1250.0,
+        "color": [1.0, 0.68, 0.42]
+      },
+      "key": {
+        "intensity": 3600.0,
+        "color": [1.0, 0.56, 0.3],
+        "angle_deg": 4.0,
+        "rotation_xyz_deg": [58.0, 0.0, -38.0]
+      },
+      "camera_response": {
+        "gain": 0.95,
+        "gamma": 0.96,
+        "white_balance": [1.08, 1.0, 0.82]
+      }
+    },
+    "overcast": {
+      "title": "OVERCAST",
+      "description": "Cool diffuse illumination with no directional key light.",
+      "dome": {
+        "intensity": 900.0,
+        "color": [0.72, 0.79, 0.9]
+      },
+      "key": null,
+      "camera_response": {
+        "gain": 0.82,
+        "gamma": 1.08,
+        "white_balance": [0.94, 1.0, 1.08]
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "manifest_schema_version": 1,
+  "dataset_id": "teacher_labeled_loading_cycles_525",
+  "legacy_ids": [
+    "phase3_union525",
+    "student_vla_pi05_phase3_union525_rgb320x192_lidar64x512"
+  ],
+  "robot": "mathscavator9000",
+  "task": "loading_cycle",
+  "data_contract": "multimodal_perception",
+  "description": "Teacher-labelled clean and recovery loading cycles for sensor BC and pi0.5 VLA training.",
+  "episodes": 525,
+  "frames": 131250,
+  "splits": {
+    "train": 500,
+    "validation": 25
+  },
+  "observations": {
+    "rgb_front": [192, 320, 3],
+    "rgb_left": [192, 320, 3],
+    "rgb_right": [192, 320, 3],
+    "depth": [2, 192, 320],
+    "lidar_range_and_validity": [2, 64, 512],
+    "proprioception_dimension": 18
+  },
+  "labels": {
+    "actions_dimension": 4,
+    "teacher_state_dimension": 50,
+    "includes_executed_actions": true,
+    "includes_recovery_annotations": true
+  },
+  "composition": [
+    "clean teacher-labelled cycles",
+    "general recovery",
+    "bed-centering recovery",
+    "high-clearance recovery",
+    "return-stall recovery",
+    "height-and-position recovery"
+  ],
+  "selection_gates": [
+    "at least 700 kg delivered",
+    "less than 20 percent carry-start spillage",
+    "return phase completed",
+    "zero collision steps"
+  ],
+  "consumers": [
+    "models/mathscavator9000/student_bc_transformer",
+    "models/mathscavator9000/student_vla_pi05"
+  ],
+  "files": [
+    {
+      "path": "teacher_labeled_loading_cycles_525.hdf5",
+      "bytes": 34583660927,
+      "sha256": "3c209476f169134f8262bba6c5b4e31c7a92419b31b5a4ee644da5bc0f4e8b7f",
+      "distribution": "external-required"
+    },
+    {
+      "path": "inspection_sample_2episodes_8frames.hdf5",
+      "bytes": 5007109,
+      "sha256": "53a079e4bcebf0d6fcfc61ef545ec374911017d4a62175d1954a5bea2e05f575",
+      "distribution": "git"
+    }
+  ],
+  "license": "Apache-2.0",
+  "license_note": "Repository-generated labels and trajectories are Apache-2.0; rendered third-party assets retain the terms in THIRD_PARTY_NOTICES.md."
+}

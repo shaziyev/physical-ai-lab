@@ -1,0 +1,28 @@
+{
+  "scene_name": "autovla_truck_left_loading_approach",
+  "start": {
+    "description": "northwest construction-site corner, facing east",
+    "translation_m": [-25.0, 20.0, 0.0],
+    "yaw_deg": 90.0
+  },
+  "goal": {
+    "description": "parallel on the excavator's left side, dump bed beneath the bucket",
+    "translation_m": [-7.16, -6.12, 0.0],
+    "yaw_deg": 0.0,
+    "position_tolerance_m": 1.0,
+    "yaw_tolerance_deg": 8.0,
+    "stopped_speed_mps": 0.2
+  },
+  "maneuver": {
+    "first_straight_m": 8.0,
+    "right_turn_deg": 90.0,
+    "final_approach_m": 10.0,
+    "calibrated_turn_forward_m": 7.55,
+    "calibrated_turn_right_m": 15.91
+  },
+  "prompt_candidates": [
+    "From the northwest corner, drive straight forward 8 meters, make a controlled right turn around the corner, continue straight for about 10 meters, and stop parallel on the left side of the excavator with the dump bed beneath the bucket, ready to receive the load.",
+    "Drive forward 8 meters from the northwest corner. Turn right through 90 degrees, continue forward about 10 meters, then stop beside the excavator on its left with the dump bed aligned under the bucket for loading.",
+    "Approach the loading position from the northwest corner: go straight 8 meters, take the right-hand turn, drive another 10 meters, and park parallel on the excavator's left side, ready to receive a load."
+  ]
+}

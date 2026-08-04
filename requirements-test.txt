@@ -1,0 +1,4 @@
+# Dependency-light public tests and committed HDF5 inspection samples.
+h5py>=3.11,<4
+numpy>=1.26,<3
+pytest>=8,<9

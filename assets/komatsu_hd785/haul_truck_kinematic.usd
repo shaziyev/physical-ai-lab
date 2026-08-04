@@ -1,0 +1,2367 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary SimReady_Metadata = {
+        }
+        string asset_name = "haul_truck_kinematic"
+        string asset_type = "asset"
+        string source_file = "haul_truck.usdz"
+        string usd_date_generated = "2026-08-01"
+    }
+    defaultPrim = "HaulTruck"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "HaulTruck" (
+    kind = "component"
+)
+{
+    def Xform "geometry" (
+        kind = "subcomponent"
+        prepend references = @./haul_truck.usdz@
+    )
+    {
+        quatd xformOp:orient = (0.70710678, 0.70710678, 0, 0)
+        double3 xformOp:scale = (0.04, 0.04, 0.04)
+        double3 xformOp:translate = (0, 0, -0.0371008847530713)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        over "Meshes"
+        {
+            over "Sketchfab_model"
+            {
+                over "Collada_visual_scene_group"
+                {
+                    over "Komatsu_hd785_7"
+                    {
+                        over "Main"
+                        {
+                            over "defaultMaterial"
+                            {
+                                over "defaultMaterial" (
+                                    delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                    prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "MaterialBindingAPI"]
+                                )
+                                {
+                                    uniform token physics:approximation = "convexDecomposition"
+                                }
+                            }
+                        }
+
+                        over "Ladle"
+                        {
+                            over "defaultMaterial"
+                            {
+                                over "defaultMaterial" (
+                                    delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                    prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "MaterialBindingAPI"]
+                                )
+                                {
+                                    uniform token physics:approximation = "convexDecomposition"
+                                }
+                            }
+                        }
+
+                        over "Suspension"
+                        {
+                            over "defaultMaterial"
+                            {
+                                over "defaultMaterial" (
+                                    delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                    prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "MaterialBindingAPI"]
+                                )
+                                {
+                                    uniform token physics:approximation = "convexDecomposition"
+                                }
+                            }
+                        }
+
+                        over "Details"
+                        {
+                            over "Riveting"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Detail1"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Detail2"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Detail3"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Detail4"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Barrels"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+                        }
+
+                        over "Stairs"
+                        {
+                            over "Stair1"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Stair2"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Stair3"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Stair4"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Stair5"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Stair6"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Stair7"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Stair8"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Stair9"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+                        }
+
+                        over "Wheels_details"
+                        {
+                            over "WheelDetail1"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail2"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail3"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail4"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail5"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail6"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail7"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail8"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail9"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail10"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail11"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail12"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail13"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail14"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail15"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail16"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail17"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail18"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail19"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail20"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail21"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail22"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail23"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail24"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail25"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail26"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail27"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail28"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail29"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail30"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail31"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail32"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail33"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail34"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail35"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail36"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail37"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail38"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail39"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail40"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail41"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail42"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail43"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail44"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail45"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail46"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail47"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail48"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail49"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail50"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail51"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail52"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail53"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail54"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail55"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail56"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail57"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail58"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail59"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail60"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail61"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail62"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail63"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail64"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail65"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail66"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail67"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail68"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail69"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail70"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail71"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail72"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail73"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail74"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail75"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail76"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail77"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail78"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail79"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail80"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail81"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail82"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail83"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail84"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail85"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail86"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail87"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail88"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail89"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail90"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail91"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail92"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail93"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "WheelDetail94"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+                        }
+
+                        over "Wheels"
+                        {
+                            over "Wheel1"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Wheel2"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Wheel3"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Wheel4"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Wheel5"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Wheel6"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+                        }
+
+                        over "Cabine"
+                        {
+                            over "Door_R"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Door_L"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Cabin"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+                        }
+
+                        over "Dashboard"
+                        {
+                            over "defaultMaterial"
+                            {
+                                over "defaultMaterial" (
+                                    delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    uniform token physics:approximation = "convexDecomposition"
+                                }
+                            }
+                        }
+
+                        over "Glass"
+                        {
+                            over "Glass1"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Glass2"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Glass3"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Glass4"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Glass5"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Glass6"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+                        }
+
+                        over "Inter"
+                        {
+                            over "Handler_L"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Handler_R"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Armchair_L"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Armchair_R"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Armrest"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Transmission"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Transmission_Handler"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Inter_Detail1"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Inter_Detail2"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Inter_Detail3"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Inter_Detail4"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Inter_Detail5"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Inter_Detail6"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Steering_wheel"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Dashboard_out"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Switch1"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Switch2"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Switch3"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Switch4"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+                        }
+
+                        over "Mirror"
+                        {
+                            over "Mirror_R_1"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Mirror_L_1"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Mirror_L_2"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "Mirror_R_2"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+                        }
+
+                        over "Engine"
+                        {
+                            over "defaultMaterial"
+                            {
+                                over "defaultMaterial" (
+                                    delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    uniform token physics:approximation = "convexDecomposition"
+                                }
+                            }
+                        }
+
+                        over "Headlight"
+                        {
+                            over "defaultMaterial"
+                            {
+                                over "defaultMaterial" (
+                                    delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    uniform token physics:approximation = "convexDecomposition"
+                                }
+                            }
+                        }
+
+                        over "HLF3"
+                        {
+                            over "defaultMaterial"
+                            {
+                                over "defaultMaterial" (
+                                    delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    uniform token physics:approximation = "convexDecomposition"
+                                }
+                            }
+                        }
+
+                        over "HLF2"
+                        {
+                            over "defaultMaterial"
+                            {
+                                over "defaultMaterial" (
+                                    delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    uniform token physics:approximation = "convexDecomposition"
+                                }
+                            }
+                        }
+
+                        over "HLFR1"
+                        {
+                            over "defaultMaterial"
+                            {
+                                over "defaultMaterial" (
+                                    delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    uniform token physics:approximation = "convexDecomposition"
+                                }
+                            }
+                        }
+
+                        over "HLF4"
+                        {
+                            over "defaultMaterial"
+                            {
+                                over "defaultMaterial" (
+                                    delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    uniform token physics:approximation = "convexDecomposition"
+                                }
+                            }
+                        }
+
+                        over "HLF5"
+                        {
+                            over "defaultMaterial"
+                            {
+                                over "defaultMaterial" (
+                                    delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    uniform token physics:approximation = "convexDecomposition"
+                                }
+                            }
+                        }
+
+                        over "HLFR2"
+                        {
+                            over "defaultMaterial"
+                            {
+                                over "defaultMaterial" (
+                                    delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    uniform token physics:approximation = "convexDecomposition"
+                                }
+                            }
+                        }
+
+                        over "Headlight_back"
+                        {
+                            over "HLB5"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "HLB4"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "HLB3"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "HLB2"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+
+                            over "HLB1"
+                            {
+                                over "defaultMaterial"
+                                {
+                                    over "defaultMaterial" (
+                                        delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        uniform token physics:approximation = "convexDecomposition"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+

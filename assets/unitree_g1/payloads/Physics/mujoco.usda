@@ -1,0 +1,1196 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "MuJoCo USD Converter v0.2.0"
+    }
+    defaultPrim = "g1_29dof_with_hand_rev_1_0"
+    doc = "Converted from the Unitree G1 29-DOF whole-body-control model."
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    subLayers = [
+        @./physics.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "g1_29dof_with_hand_rev_1_0"
+{
+    over "Geometry"
+    {
+        over "floor" (
+            prepend apiSchemas = ["MjcCollisionAPI"]
+        )
+        {
+        }
+
+        over "pelvis"
+        {
+            over "imu_in_pelvis" (
+                prepend apiSchemas = ["MjcSiteAPI"]
+            )
+            {
+            }
+
+            over "left_hip_pitch_link"
+            {
+                over "left_hip_roll_link"
+                {
+                    over "left_hip_yaw_link"
+                    {
+                        over "left_knee_link"
+                        {
+                            over "left_ankle_pitch_link"
+                            {
+                                over "left_ankle_roll_link"
+                                {
+                                    over "Sphere" (
+                                        prepend apiSchemas = ["MjcCollisionAPI"]
+                                    )
+                                    {
+                                    }
+
+                                    over "Sphere_1" (
+                                        prepend apiSchemas = ["MjcCollisionAPI"]
+                                    )
+                                    {
+                                    }
+
+                                    over "Sphere_2" (
+                                        prepend apiSchemas = ["MjcCollisionAPI"]
+                                    )
+                                    {
+                                    }
+
+                                    over "Sphere_3" (
+                                        prepend apiSchemas = ["MjcCollisionAPI"]
+                                    )
+                                    {
+                                    }
+
+                                    over "left_ankle_roll_joint" (
+                                        delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+                                        prepend apiSchemas = ["MjcJointAPI"]
+                                    )
+                                    {
+                                        uniform double mjc:actuatorfrcrange:max = 50
+                                        uniform double mjc:actuatorfrcrange:min = -50
+                                        uniform double mjc:armature = 0.01
+                                        uniform double mjc:damping = 0.001
+                                        uniform double mjc:frictionloss = 0.1
+                                    }
+
+                                    over "left_ankle_roll_link"
+                                    {
+                                    }
+                                }
+
+                                over "left_ankle_pitch_joint" (
+                                    delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+                                    prepend apiSchemas = ["MjcJointAPI"]
+                                )
+                                {
+                                    uniform double mjc:actuatorfrcrange:max = 50
+                                    uniform double mjc:actuatorfrcrange:min = -50
+                                    uniform double mjc:armature = 0.01
+                                    uniform double mjc:damping = 0.001
+                                    uniform double mjc:frictionloss = 0.1
+                                }
+
+                                over "left_ankle_pitch_link"
+                                {
+                                }
+
+                                over "left_ankle_pitch_link_1"
+                                {
+                                }
+                            }
+
+                            over "left_knee_joint" (
+                                delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+                                prepend apiSchemas = ["MjcJointAPI"]
+                            )
+                            {
+                                uniform double mjc:actuatorfrcrange:max = 139
+                                uniform double mjc:actuatorfrcrange:min = -139
+                                uniform double mjc:armature = 0.01
+                                uniform double mjc:damping = 0.001
+                                uniform double mjc:frictionloss = 0.1
+                            }
+
+                            over "left_knee_link"
+                            {
+                            }
+
+                            over "left_knee_link_1"
+                            {
+                            }
+                        }
+
+                        over "left_hip_yaw_joint" (
+                            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+                            prepend apiSchemas = ["MjcJointAPI"]
+                        )
+                        {
+                            uniform double mjc:actuatorfrcrange:max = 88
+                            uniform double mjc:actuatorfrcrange:min = -88
+                            uniform double mjc:armature = 0.01
+                            uniform double mjc:damping = 0.001
+                            uniform double mjc:frictionloss = 0.1
+                        }
+
+                        over "left_hip_yaw_link"
+                        {
+                        }
+
+                        over "left_hip_yaw_link_1"
+                        {
+                        }
+                    }
+
+                    over "left_hip_roll_joint" (
+                        delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+                        prepend apiSchemas = ["MjcJointAPI"]
+                    )
+                    {
+                        uniform double mjc:actuatorfrcrange:max = 139
+                        uniform double mjc:actuatorfrcrange:min = -139
+                        uniform double mjc:armature = 0.01
+                        uniform double mjc:damping = 0.001
+                        uniform double mjc:frictionloss = 0.1
+                    }
+
+                    over "left_hip_roll_link"
+                    {
+                    }
+
+                    over "left_hip_roll_link_1"
+                    {
+                    }
+                }
+
+                over "left_hip_pitch_joint" (
+                    delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+                    prepend apiSchemas = ["MjcJointAPI"]
+                )
+                {
+                    uniform double mjc:actuatorfrcrange:max = 88
+                    uniform double mjc:actuatorfrcrange:min = -88
+                    uniform double mjc:armature = 0.01
+                    uniform double mjc:damping = 0.001
+                    uniform double mjc:frictionloss = 0.1
+                }
+
+                over "left_hip_pitch_link"
+                {
+                }
+
+                over "left_hip_pitch_link_1"
+                {
+                }
+            }
+
+            over "right_hip_pitch_link"
+            {
+                over "right_hip_roll_link"
+                {
+                    over "right_hip_yaw_link"
+                    {
+                        over "right_knee_link"
+                        {
+                            over "right_ankle_pitch_link"
+                            {
+                                over "right_ankle_roll_link"
+                                {
+                                    over "Sphere" (
+                                        prepend apiSchemas = ["MjcCollisionAPI"]
+                                    )
+                                    {
+                                    }
+
+                                    over "Sphere_1" (
+                                        prepend apiSchemas = ["MjcCollisionAPI"]
+                                    )
+                                    {
+                                    }
+
+                                    over "Sphere_2" (
+                                        prepend apiSchemas = ["MjcCollisionAPI"]
+                                    )
+                                    {
+                                    }
+
+                                    over "Sphere_3" (
+                                        prepend apiSchemas = ["MjcCollisionAPI"]
+                                    )
+                                    {
+                                    }
+
+                                    over "right_ankle_roll_joint" (
+                                        delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+                                        prepend apiSchemas = ["MjcJointAPI"]
+                                    )
+                                    {
+                                        uniform double mjc:actuatorfrcrange:max = 50
+                                        uniform double mjc:actuatorfrcrange:min = -50
+                                        uniform double mjc:armature = 0.01
+                                        uniform double mjc:damping = 0.001
+                                        uniform double mjc:frictionloss = 0.1
+                                    }
+
+                                    over "right_ankle_roll_link"
+                                    {
+                                    }
+                                }
+
+                                over "right_ankle_pitch_joint" (
+                                    delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+                                    prepend apiSchemas = ["MjcJointAPI"]
+                                )
+                                {
+                                    uniform double mjc:actuatorfrcrange:max = 50
+                                    uniform double mjc:actuatorfrcrange:min = -50
+                                    uniform double mjc:armature = 0.01
+                                    uniform double mjc:damping = 0.001
+                                    uniform double mjc:frictionloss = 0.1
+                                }
+
+                                over "right_ankle_pitch_link"
+                                {
+                                }
+
+                                over "right_ankle_pitch_link_1"
+                                {
+                                }
+                            }
+
+                            over "right_knee_joint" (
+                                delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+                                prepend apiSchemas = ["MjcJointAPI"]
+                            )
+                            {
+                                uniform double mjc:actuatorfrcrange:max = 139
+                                uniform double mjc:actuatorfrcrange:min = -139
+                                uniform double mjc:armature = 0.01
+                                uniform double mjc:damping = 0.001
+                                uniform double mjc:frictionloss = 0.1
+                            }
+
+                            over "right_knee_link"
+                            {
+                            }
+
+                            over "right_knee_link_1"
+                            {
+                            }
+                        }
+
+                        over "right_hip_yaw_joint" (
+                            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+                            prepend apiSchemas = ["MjcJointAPI"]
+                        )
+                        {
+                            uniform double mjc:actuatorfrcrange:max = 88
+                            uniform double mjc:actuatorfrcrange:min = -88
+                            uniform double mjc:armature = 0.01
+                            uniform double mjc:damping = 0.001
+                            uniform double mjc:frictionloss = 0.1
+                        }
+
+                        over "right_hip_yaw_link"
+                        {
+                        }
+
+                        over "right_hip_yaw_link_1"
+                        {
+                        }
+                    }
+
+                    over "right_hip_roll_joint" (
+                        delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+                        prepend apiSchemas = ["MjcJointAPI"]
+                    )
+                    {
+                        uniform double mjc:actuatorfrcrange:max = 139
+                        uniform double mjc:actuatorfrcrange:min = -139
+                        uniform double mjc:armature = 0.01
+                        uniform double mjc:damping = 0.001
+                        uniform double mjc:frictionloss = 0.1
+                    }
+
+                    over "right_hip_roll_link"
+                    {
+                    }
+
+                    over "right_hip_roll_link_1"
+                    {
+                    }
+                }
+
+                over "right_hip_pitch_joint" (
+                    delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+                    prepend apiSchemas = ["MjcJointAPI"]
+                )
+                {
+                    uniform double mjc:actuatorfrcrange:max = 88
+                    uniform double mjc:actuatorfrcrange:min = -88
+                    uniform double mjc:armature = 0.01
+                    uniform double mjc:damping = 0.001
+                    uniform double mjc:frictionloss = 0.1
+                }
+
+                over "right_hip_pitch_link"
+                {
+                }
+
+                over "right_hip_pitch_link_1"
+                {
+                }
+            }
+
+            over "waist_yaw_link"
+            {
+                over "waist_roll_link"
+                {
+                    over "torso_link"
+                    {
+                        over "imu_in_torso" (
+                            prepend apiSchemas = ["MjcSiteAPI"]
+                        )
+                        {
+                        }
+
+                        over "left_shoulder_pitch_link"
+                        {
+                            over "Cylinder" (
+                                prepend apiSchemas = ["MjcCollisionAPI"]
+                            )
+                            {
+                            }
+
+                            over "left_shoulder_roll_link"
+                            {
+                                over "Cylinder" (
+                                    prepend apiSchemas = ["MjcCollisionAPI"]
+                                )
+                                {
+                                }
+
+                                over "left_shoulder_yaw_link"
+                                {
+                                    over "left_elbow_link"
+                                    {
+                                        over "left_wrist_roll_link"
+                                        {
+                                            over "left_wrist_pitch_link"
+                                            {
+                                                over "left_wrist_yaw_link"
+                                                {
+                                                    over "left_hand_thumb_0_link"
+                                                    {
+                                                        over "left_hand_thumb_1_link"
+                                                        {
+                                                            over "Box" (
+                                                                prepend apiSchemas = ["MjcCollisionAPI"]
+                                                            )
+                                                            {
+                                                            }
+
+                                                            over "PhysicsFixedJoint"
+                                                            {
+                                                            }
+
+                                                            over "left_hand_thumb_2_link"
+                                                            {
+                                                                over "PhysicsFixedJoint"
+                                                                {
+                                                                }
+
+                                                                over "left_hand_thumb_2_link"
+                                                                {
+                                                                }
+
+                                                                over "left_hand_thumb_2_link_1"
+                                                                {
+                                                                }
+                                                            }
+
+                                                            over "left_hand_thumb_1_link"
+                                                            {
+                                                            }
+                                                        }
+
+                                                        over "PhysicsFixedJoint"
+                                                        {
+                                                        }
+
+                                                        over "left_hand_thumb_0_link"
+                                                        {
+                                                        }
+
+                                                        over "left_hand_thumb_0_link_1"
+                                                        {
+                                                        }
+                                                    }
+
+                                                    over "left_wrist_yaw_joint" (
+                                                        delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+                                                        prepend apiSchemas = ["MjcJointAPI"]
+                                                    )
+                                                    {
+                                                        uniform double mjc:actuatorfrcrange:max = 5
+                                                        uniform double mjc:actuatorfrcrange:min = -5
+                                                        uniform double mjc:armature = 0.01
+                                                        uniform double mjc:damping = 0.001
+                                                        uniform double mjc:frictionloss = 0.1
+                                                    }
+
+                                                    over "left_hand_middle_0_link"
+                                                    {
+                                                        over "PhysicsFixedJoint"
+                                                        {
+                                                        }
+
+                                                        over "left_hand_middle_1_link"
+                                                        {
+                                                            over "PhysicsFixedJoint"
+                                                            {
+                                                            }
+
+                                                            over "left_hand_middle_1_link"
+                                                            {
+                                                            }
+
+                                                            over "left_hand_middle_1_link_1"
+                                                            {
+                                                            }
+                                                        }
+
+                                                        over "left_hand_middle_0_link"
+                                                        {
+                                                        }
+
+                                                        over "left_hand_middle_0_link_1"
+                                                        {
+                                                        }
+                                                    }
+
+                                                    over "left_hand_index_0_link"
+                                                    {
+                                                        over "PhysicsFixedJoint"
+                                                        {
+                                                        }
+
+                                                        over "left_hand_index_1_link"
+                                                        {
+                                                            over "PhysicsFixedJoint"
+                                                            {
+                                                            }
+
+                                                            over "left_hand_index_1_link"
+                                                            {
+                                                            }
+
+                                                            over "left_hand_index_1_link_1"
+                                                            {
+                                                            }
+                                                        }
+
+                                                        over "left_hand_index_0_link"
+                                                        {
+                                                        }
+
+                                                        over "left_hand_index_0_link_1"
+                                                        {
+                                                        }
+                                                    }
+
+                                                    over "left_wrist_yaw_link"
+                                                    {
+                                                    }
+
+                                                    over "left_wrist_yaw_link_1"
+                                                    {
+                                                    }
+
+                                                    over "left_hand_palm_link"
+                                                    {
+                                                    }
+
+                                                    over "left_hand_palm_link_1"
+                                                    {
+                                                    }
+                                                }
+
+                                                over "left_wrist_pitch_joint" (
+                                                    delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+                                                    prepend apiSchemas = ["MjcJointAPI"]
+                                                )
+                                                {
+                                                    uniform double mjc:actuatorfrcrange:max = 5
+                                                    uniform double mjc:actuatorfrcrange:min = -5
+                                                    uniform double mjc:armature = 0.01
+                                                    uniform double mjc:damping = 0.001
+                                                    uniform double mjc:frictionloss = 0.1
+                                                }
+
+                                                over "left_wrist_pitch_link"
+                                                {
+                                                }
+
+                                                over "left_wrist_pitch_link_1"
+                                                {
+                                                }
+                                            }
+
+                                            over "left_wrist_roll_joint" (
+                                                delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+                                                prepend apiSchemas = ["MjcJointAPI"]
+                                            )
+                                            {
+                                                uniform double mjc:actuatorfrcrange:max = 25
+                                                uniform double mjc:actuatorfrcrange:min = -25
+                                                uniform double mjc:armature = 0.01
+                                                uniform double mjc:damping = 0.001
+                                                uniform double mjc:frictionloss = 0.1
+                                            }
+
+                                            over "left_wrist_roll_link"
+                                            {
+                                            }
+
+                                            over "left_wrist_roll_link_1"
+                                            {
+                                            }
+                                        }
+
+                                        over "left_elbow_joint" (
+                                            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+                                            prepend apiSchemas = ["MjcJointAPI"]
+                                        )
+                                        {
+                                            uniform double mjc:actuatorfrcrange:max = 25
+                                            uniform double mjc:actuatorfrcrange:min = -25
+                                            uniform double mjc:armature = 0.01
+                                            uniform double mjc:damping = 0.001
+                                            uniform double mjc:frictionloss = 0.1
+                                        }
+
+                                        over "left_elbow_link"
+                                        {
+                                        }
+
+                                        over "left_elbow_link_1"
+                                        {
+                                        }
+                                    }
+
+                                    over "left_shoulder_yaw_joint" (
+                                        delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+                                        prepend apiSchemas = ["MjcJointAPI"]
+                                    )
+                                    {
+                                        uniform double mjc:actuatorfrcrange:max = 25
+                                        uniform double mjc:actuatorfrcrange:min = -25
+                                        uniform double mjc:armature = 0.01
+                                        uniform double mjc:damping = 0.001
+                                        uniform double mjc:frictionloss = 0.1
+                                    }
+
+                                    over "left_shoulder_yaw_link"
+                                    {
+                                    }
+
+                                    over "left_shoulder_yaw_link_1"
+                                    {
+                                    }
+                                }
+
+                                over "left_shoulder_roll_joint" (
+                                    delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+                                    prepend apiSchemas = ["MjcJointAPI"]
+                                )
+                                {
+                                    uniform double mjc:actuatorfrcrange:max = 25
+                                    uniform double mjc:actuatorfrcrange:min = -25
+                                    uniform double mjc:armature = 0.01
+                                    uniform double mjc:damping = 0.001
+                                    uniform double mjc:frictionloss = 0.1
+                                }
+
+                                over "left_shoulder_roll_link"
+                                {
+                                }
+                            }
+
+                            over "left_shoulder_pitch_joint" (
+                                delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+                                prepend apiSchemas = ["MjcJointAPI"]
+                            )
+                            {
+                                uniform double mjc:actuatorfrcrange:max = 25
+                                uniform double mjc:actuatorfrcrange:min = -25
+                                uniform double mjc:armature = 0.01
+                                uniform double mjc:damping = 0.001
+                                uniform double mjc:frictionloss = 0.1
+                            }
+
+                            over "left_shoulder_pitch_link"
+                            {
+                            }
+                        }
+
+                        over "right_shoulder_pitch_link"
+                        {
+                            over "Cylinder" (
+                                prepend apiSchemas = ["MjcCollisionAPI"]
+                            )
+                            {
+                            }
+
+                            over "right_shoulder_roll_link"
+                            {
+                                over "Cylinder" (
+                                    prepend apiSchemas = ["MjcCollisionAPI"]
+                                )
+                                {
+                                }
+
+                                over "right_shoulder_yaw_link"
+                                {
+                                    over "right_elbow_link"
+                                    {
+                                        over "right_wrist_roll_link"
+                                        {
+                                            over "right_wrist_pitch_link"
+                                            {
+                                                over "right_wrist_yaw_link"
+                                                {
+                                                    over "right_hand_thumb_0_link"
+                                                    {
+                                                        over "right_hand_thumb_1_link"
+                                                        {
+                                                            over "Box" (
+                                                                prepend apiSchemas = ["MjcCollisionAPI"]
+                                                            )
+                                                            {
+                                                            }
+
+                                                            over "PhysicsFixedJoint"
+                                                            {
+                                                            }
+
+                                                            over "right_hand_thumb_2_link"
+                                                            {
+                                                                over "PhysicsFixedJoint"
+                                                                {
+                                                                }
+
+                                                                over "right_hand_thumb_2_link"
+                                                                {
+                                                                }
+
+                                                                over "right_hand_thumb_2_link_1"
+                                                                {
+                                                                }
+                                                            }
+
+                                                            over "right_hand_thumb_1_link"
+                                                            {
+                                                            }
+                                                        }
+
+                                                        over "PhysicsFixedJoint"
+                                                        {
+                                                        }
+
+                                                        over "right_hand_thumb_0_link"
+                                                        {
+                                                        }
+
+                                                        over "right_hand_thumb_0_link_1"
+                                                        {
+                                                        }
+                                                    }
+
+                                                    over "right_wrist_yaw_joint" (
+                                                        delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+                                                        prepend apiSchemas = ["MjcJointAPI"]
+                                                    )
+                                                    {
+                                                        uniform double mjc:actuatorfrcrange:max = 5
+                                                        uniform double mjc:actuatorfrcrange:min = -5
+                                                        uniform double mjc:armature = 0.01
+                                                        uniform double mjc:damping = 0.001
+                                                        uniform double mjc:frictionloss = 0.1
+                                                    }
+
+                                                    over "right_hand_middle_0_link"
+                                                    {
+                                                        over "PhysicsFixedJoint"
+                                                        {
+                                                        }
+
+                                                        over "right_hand_middle_1_link"
+                                                        {
+                                                            over "PhysicsFixedJoint"
+                                                            {
+                                                            }
+
+                                                            over "right_hand_middle_1_link"
+                                                            {
+                                                            }
+
+                                                            over "right_hand_middle_1_link_1"
+                                                            {
+                                                            }
+                                                        }
+
+                                                        over "right_hand_middle_0_link"
+                                                        {
+                                                        }
+
+                                                        over "right_hand_middle_0_link_1"
+                                                        {
+                                                        }
+                                                    }
+
+                                                    over "right_hand_index_0_link"
+                                                    {
+                                                        over "PhysicsFixedJoint"
+                                                        {
+                                                        }
+
+                                                        over "right_hand_index_1_link"
+                                                        {
+                                                            over "PhysicsFixedJoint"
+                                                            {
+                                                            }
+
+                                                            over "right_hand_index_1_link"
+                                                            {
+                                                            }
+
+                                                            over "right_hand_index_1_link_1"
+                                                            {
+                                                            }
+                                                        }
+
+                                                        over "right_hand_index_0_link"
+                                                        {
+                                                        }
+
+                                                        over "right_hand_index_0_link_1"
+                                                        {
+                                                        }
+                                                    }
+
+                                                    over "right_wrist_yaw_link"
+                                                    {
+                                                    }
+
+                                                    over "right_wrist_yaw_link_1"
+                                                    {
+                                                    }
+
+                                                    over "right_hand_palm_link"
+                                                    {
+                                                    }
+
+                                                    over "right_hand_palm_link_1"
+                                                    {
+                                                    }
+                                                }
+
+                                                over "right_wrist_pitch_joint" (
+                                                    delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+                                                    prepend apiSchemas = ["MjcJointAPI"]
+                                                )
+                                                {
+                                                    uniform double mjc:actuatorfrcrange:max = 5
+                                                    uniform double mjc:actuatorfrcrange:min = -5
+                                                    uniform double mjc:armature = 0.01
+                                                    uniform double mjc:damping = 0.001
+                                                    uniform double mjc:frictionloss = 0.1
+                                                }
+
+                                                over "right_wrist_pitch_link"
+                                                {
+                                                }
+
+                                                over "right_wrist_pitch_link_1"
+                                                {
+                                                }
+                                            }
+
+                                            over "right_wrist_roll_joint" (
+                                                delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+                                                prepend apiSchemas = ["MjcJointAPI"]
+                                            )
+                                            {
+                                                uniform double mjc:actuatorfrcrange:max = 25
+                                                uniform double mjc:actuatorfrcrange:min = -25
+                                                uniform double mjc:armature = 0.01
+                                                uniform double mjc:damping = 0.001
+                                                uniform double mjc:frictionloss = 0.1
+                                            }
+
+                                            over "right_wrist_roll_link"
+                                            {
+                                            }
+
+                                            over "right_wrist_roll_link_1"
+                                            {
+                                            }
+                                        }
+
+                                        over "right_elbow_joint" (
+                                            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+                                            prepend apiSchemas = ["MjcJointAPI"]
+                                        )
+                                        {
+                                            uniform double mjc:actuatorfrcrange:max = 25
+                                            uniform double mjc:actuatorfrcrange:min = -25
+                                            uniform double mjc:armature = 0.01
+                                            uniform double mjc:damping = 0.001
+                                            uniform double mjc:frictionloss = 0.1
+                                        }
+
+                                        over "right_elbow_link"
+                                        {
+                                        }
+
+                                        over "right_elbow_link_1"
+                                        {
+                                        }
+                                    }
+
+                                    over "right_shoulder_yaw_joint" (
+                                        delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+                                        prepend apiSchemas = ["MjcJointAPI"]
+                                    )
+                                    {
+                                        uniform double mjc:actuatorfrcrange:max = 25
+                                        uniform double mjc:actuatorfrcrange:min = -25
+                                        uniform double mjc:armature = 0.01
+                                        uniform double mjc:damping = 0.001
+                                        uniform double mjc:frictionloss = 0.1
+                                    }
+
+                                    over "right_shoulder_yaw_link"
+                                    {
+                                    }
+
+                                    over "right_shoulder_yaw_link_1"
+                                    {
+                                    }
+                                }
+
+                                over "right_shoulder_roll_joint" (
+                                    delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+                                    prepend apiSchemas = ["MjcJointAPI"]
+                                )
+                                {
+                                    uniform double mjc:actuatorfrcrange:max = 25
+                                    uniform double mjc:actuatorfrcrange:min = -25
+                                    uniform double mjc:armature = 0.01
+                                    uniform double mjc:damping = 0.001
+                                    uniform double mjc:frictionloss = 0.1
+                                }
+
+                                over "right_shoulder_roll_link"
+                                {
+                                }
+                            }
+
+                            over "right_shoulder_pitch_joint" (
+                                delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+                                prepend apiSchemas = ["MjcJointAPI"]
+                            )
+                            {
+                                uniform double mjc:actuatorfrcrange:max = 25
+                                uniform double mjc:actuatorfrcrange:min = -25
+                                uniform double mjc:armature = 0.01
+                                uniform double mjc:damping = 0.001
+                                uniform double mjc:frictionloss = 0.1
+                            }
+
+                            over "right_shoulder_pitch_link"
+                            {
+                            }
+                        }
+
+                        over "waist_pitch_joint" (
+                            delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+                            prepend apiSchemas = ["MjcJointAPI"]
+                        )
+                        {
+                            uniform double mjc:actuatorfrcrange:max = 50
+                            uniform double mjc:actuatorfrcrange:min = -50
+                            uniform double mjc:armature = 0.01
+                            uniform double mjc:damping = 0.001
+                            uniform double mjc:frictionloss = 0.1
+                        }
+
+                        over "torso_link"
+                        {
+                        }
+
+                        over "torso_link_1"
+                        {
+                        }
+
+                        over "logo_link"
+                        {
+                        }
+
+                        over "logo_link_1"
+                        {
+                        }
+
+                        over "head_link"
+                        {
+                        }
+
+                        over "head_link_1"
+                        {
+                        }
+                    }
+
+                    over "waist_roll_joint" (
+                        delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+                        prepend apiSchemas = ["MjcJointAPI"]
+                    )
+                    {
+                        uniform double mjc:actuatorfrcrange:max = 50
+                        uniform double mjc:actuatorfrcrange:min = -50
+                        uniform double mjc:armature = 0.01
+                        uniform double mjc:damping = 0.001
+                        uniform double mjc:frictionloss = 0.1
+                    }
+
+                    over "waist_roll_link"
+                    {
+                    }
+                }
+
+                over "waist_yaw_joint" (
+                    delete apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+                    prepend apiSchemas = ["MjcJointAPI"]
+                )
+                {
+                    uniform double mjc:actuatorfrcrange:max = 88
+                    uniform double mjc:actuatorfrcrange:min = -88
+                    uniform double mjc:armature = 0.01
+                    uniform double mjc:damping = 0.001
+                    uniform double mjc:frictionloss = 0.1
+                }
+
+                over "waist_yaw_link"
+                {
+                }
+            }
+
+            over "pelvis"
+            {
+            }
+
+            over "pelvis_contour_link"
+            {
+            }
+
+            over "pelvis_contour_link_1"
+            {
+            }
+        }
+    }
+
+    over "Physics"
+    {
+        over "PhysicsMaterial" (
+            prepend apiSchemas = ["MjcMaterialAPI"]
+        )
+        {
+        }
+
+        def MjcActuator "left_hip_pitch_joint"
+        {
+            custom rel mjc:target
+            prepend rel mjc:target = </g1_29dof_with_hand_rev_1_0/Geometry/pelvis/left_hip_pitch_link/left_hip_pitch_joint>
+        }
+
+        def MjcActuator "left_hip_roll_joint"
+        {
+            custom rel mjc:target
+            prepend rel mjc:target = </g1_29dof_with_hand_rev_1_0/Geometry/pelvis/left_hip_pitch_link/left_hip_roll_link/left_hip_roll_joint>
+        }
+
+        def MjcActuator "left_hip_yaw_joint"
+        {
+            custom rel mjc:target
+            prepend rel mjc:target = </g1_29dof_with_hand_rev_1_0/Geometry/pelvis/left_hip_pitch_link/left_hip_roll_link/left_hip_yaw_link/left_hip_yaw_joint>
+        }
+
+        def MjcActuator "left_knee_joint"
+        {
+            custom rel mjc:target
+            prepend rel mjc:target = </g1_29dof_with_hand_rev_1_0/Geometry/pelvis/left_hip_pitch_link/left_hip_roll_link/left_hip_yaw_link/left_knee_link/left_knee_joint>
+        }
+
+        def MjcActuator "left_ankle_pitch_joint"
+        {
+            custom rel mjc:target
+            prepend rel mjc:target = </g1_29dof_with_hand_rev_1_0/Geometry/pelvis/left_hip_pitch_link/left_hip_roll_link/left_hip_yaw_link/left_knee_link/left_ankle_pitch_link/left_ankle_pitch_joint>
+        }
+
+        def MjcActuator "left_ankle_roll_joint"
+        {
+            custom rel mjc:target
+            prepend rel mjc:target = </g1_29dof_with_hand_rev_1_0/Geometry/pelvis/left_hip_pitch_link/left_hip_roll_link/left_hip_yaw_link/left_knee_link/left_ankle_pitch_link/left_ankle_roll_link/left_ankle_roll_joint>
+        }
+
+        def MjcActuator "right_hip_pitch_joint"
+        {
+            custom rel mjc:target
+            prepend rel mjc:target = </g1_29dof_with_hand_rev_1_0/Geometry/pelvis/right_hip_pitch_link/right_hip_pitch_joint>
+        }
+
+        def MjcActuator "right_hip_roll_joint"
+        {
+            custom rel mjc:target
+            prepend rel mjc:target = </g1_29dof_with_hand_rev_1_0/Geometry/pelvis/right_hip_pitch_link/right_hip_roll_link/right_hip_roll_joint>
+        }
+
+        def MjcActuator "right_hip_yaw_joint"
+        {
+            custom rel mjc:target
+            prepend rel mjc:target = </g1_29dof_with_hand_rev_1_0/Geometry/pelvis/right_hip_pitch_link/right_hip_roll_link/right_hip_yaw_link/right_hip_yaw_joint>
+        }
+
+        def MjcActuator "right_knee_joint"
+        {
+            custom rel mjc:target
+            prepend rel mjc:target = </g1_29dof_with_hand_rev_1_0/Geometry/pelvis/right_hip_pitch_link/right_hip_roll_link/right_hip_yaw_link/right_knee_link/right_knee_joint>
+        }
+
+        def MjcActuator "right_ankle_pitch_joint"
+        {
+            custom rel mjc:target
+            prepend rel mjc:target = </g1_29dof_with_hand_rev_1_0/Geometry/pelvis/right_hip_pitch_link/right_hip_roll_link/right_hip_yaw_link/right_knee_link/right_ankle_pitch_link/right_ankle_pitch_joint>
+        }
+
+        def MjcActuator "right_ankle_roll_joint"
+        {
+            custom rel mjc:target
+            prepend rel mjc:target = </g1_29dof_with_hand_rev_1_0/Geometry/pelvis/right_hip_pitch_link/right_hip_roll_link/right_hip_yaw_link/right_knee_link/right_ankle_pitch_link/right_ankle_roll_link/right_ankle_roll_joint>
+        }
+
+        def MjcActuator "waist_yaw_joint"
+        {
+            custom rel mjc:target
+            prepend rel mjc:target = </g1_29dof_with_hand_rev_1_0/Geometry/pelvis/waist_yaw_link/waist_yaw_joint>
+        }
+
+        def MjcActuator "waist_roll_joint"
+        {
+            custom rel mjc:target
+            prepend rel mjc:target = </g1_29dof_with_hand_rev_1_0/Geometry/pelvis/waist_yaw_link/waist_roll_link/waist_roll_joint>
+        }
+
+        def MjcActuator "waist_pitch_joint"
+        {
+            custom rel mjc:target
+            prepend rel mjc:target = </g1_29dof_with_hand_rev_1_0/Geometry/pelvis/waist_yaw_link/waist_roll_link/torso_link/waist_pitch_joint>
+        }
+
+        def MjcActuator "left_shoulder_pitch_joint"
+        {
+            custom rel mjc:target
+            prepend rel mjc:target = </g1_29dof_with_hand_rev_1_0/Geometry/pelvis/waist_yaw_link/waist_roll_link/torso_link/left_shoulder_pitch_link/left_shoulder_pitch_joint>
+        }
+
+        def MjcActuator "left_shoulder_roll_joint"
+        {
+            custom rel mjc:target
+            prepend rel mjc:target = </g1_29dof_with_hand_rev_1_0/Geometry/pelvis/waist_yaw_link/waist_roll_link/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_roll_joint>
+        }
+
+        def MjcActuator "left_shoulder_yaw_joint"
+        {
+            custom rel mjc:target
+            prepend rel mjc:target = </g1_29dof_with_hand_rev_1_0/Geometry/pelvis/waist_yaw_link/waist_roll_link/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_shoulder_yaw_joint>
+        }
+
+        def MjcActuator "left_elbow_joint"
+        {
+            custom rel mjc:target
+            prepend rel mjc:target = </g1_29dof_with_hand_rev_1_0/Geometry/pelvis/waist_yaw_link/waist_roll_link/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_elbow_joint>
+        }
+
+        def MjcActuator "left_wrist_roll_joint"
+        {
+            custom rel mjc:target
+            prepend rel mjc:target = </g1_29dof_with_hand_rev_1_0/Geometry/pelvis/waist_yaw_link/waist_roll_link/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_roll_link/left_wrist_roll_joint>
+        }
+
+        def MjcActuator "left_wrist_pitch_joint"
+        {
+            custom rel mjc:target
+            prepend rel mjc:target = </g1_29dof_with_hand_rev_1_0/Geometry/pelvis/waist_yaw_link/waist_roll_link/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_roll_link/left_wrist_pitch_link/left_wrist_pitch_joint>
+        }
+
+        def MjcActuator "left_wrist_yaw_joint"
+        {
+            custom rel mjc:target
+            prepend rel mjc:target = </g1_29dof_with_hand_rev_1_0/Geometry/pelvis/waist_yaw_link/waist_roll_link/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_roll_link/left_wrist_pitch_link/left_wrist_yaw_link/left_wrist_yaw_joint>
+        }
+
+        def MjcActuator "right_shoulder_pitch_joint"
+        {
+            custom rel mjc:target
+            prepend rel mjc:target = </g1_29dof_with_hand_rev_1_0/Geometry/pelvis/waist_yaw_link/waist_roll_link/torso_link/right_shoulder_pitch_link/right_shoulder_pitch_joint>
+        }
+
+        def MjcActuator "right_shoulder_roll_joint"
+        {
+            custom rel mjc:target
+            prepend rel mjc:target = </g1_29dof_with_hand_rev_1_0/Geometry/pelvis/waist_yaw_link/waist_roll_link/torso_link/right_shoulder_pitch_link/right_shoulder_roll_link/right_shoulder_roll_joint>
+        }
+
+        def MjcActuator "right_shoulder_yaw_joint"
+        {
+            custom rel mjc:target
+            prepend rel mjc:target = </g1_29dof_with_hand_rev_1_0/Geometry/pelvis/waist_yaw_link/waist_roll_link/torso_link/right_shoulder_pitch_link/right_shoulder_roll_link/right_shoulder_yaw_link/right_shoulder_yaw_joint>
+        }
+
+        def MjcActuator "right_elbow_joint"
+        {
+            custom rel mjc:target
+            prepend rel mjc:target = </g1_29dof_with_hand_rev_1_0/Geometry/pelvis/waist_yaw_link/waist_roll_link/torso_link/right_shoulder_pitch_link/right_shoulder_roll_link/right_shoulder_yaw_link/right_elbow_link/right_elbow_joint>
+        }
+
+        def MjcActuator "right_wrist_roll_joint"
+        {
+            custom rel mjc:target
+            prepend rel mjc:target = </g1_29dof_with_hand_rev_1_0/Geometry/pelvis/waist_yaw_link/waist_roll_link/torso_link/right_shoulder_pitch_link/right_shoulder_roll_link/right_shoulder_yaw_link/right_elbow_link/right_wrist_roll_link/right_wrist_roll_joint>
+        }
+
+        def MjcActuator "right_wrist_pitch_joint"
+        {
+            custom rel mjc:target
+            prepend rel mjc:target = </g1_29dof_with_hand_rev_1_0/Geometry/pelvis/waist_yaw_link/waist_roll_link/torso_link/right_shoulder_pitch_link/right_shoulder_roll_link/right_shoulder_yaw_link/right_elbow_link/right_wrist_roll_link/right_wrist_pitch_link/right_wrist_pitch_joint>
+        }
+
+        def MjcActuator "right_wrist_yaw_joint"
+        {
+            custom rel mjc:target
+            prepend rel mjc:target = </g1_29dof_with_hand_rev_1_0/Geometry/pelvis/waist_yaw_link/waist_roll_link/torso_link/right_shoulder_pitch_link/right_shoulder_roll_link/right_shoulder_yaw_link/right_elbow_link/right_wrist_roll_link/right_wrist_pitch_link/right_wrist_yaw_link/right_wrist_yaw_joint>
+        }
+    }
+
+    over "Materials"
+    {
+        over "groundplane"
+        {
+        }
+    }
+}

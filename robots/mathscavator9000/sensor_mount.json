@@ -1,0 +1,33 @@
+{
+  "source_validated": true,
+  "adjustments": {
+    "camera_height_above_cab_roof_m": 0.3,
+    "camera_forward_shift_m": 0.5,
+    "description": "The source X, orientation, and intrinsics are retained; camera Y is shifted toward the cab front and Z follows the local roof to preserve 0.30 m clearance."
+  },
+  "camera": {
+    "pos": [-1.8, 1.1, 2.73],
+    "yaw_deg": 90.0,
+    "pitch_down_deg": 22.0,
+    "focal_length": 11.4
+  },
+  "side_cameras": {
+    "mount_version": 4,
+    "description": "Cab-rigid left and right RGB views yawed 70 degrees outward from the front camera for three-stream VLA collection. Left/right are named from the operator's forward-looking frame.",
+    "left": {
+      "pos": [-2.55, 1.25, 3.2],
+      "yaw_deg": 160.0,
+      "pitch_down_deg": 24.0,
+      "focal_length": 11.4
+    },
+    "right": {
+      "pos": [2.55, 1.25, 3.2],
+      "yaw_deg": 20.0,
+      "pitch_down_deg": 24.0,
+      "focal_length": 11.4
+    }
+  },
+  "lidar": {
+    "pos": [0.0, 0.0, 2.95]
+  }
+}

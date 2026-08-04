@@ -1,0 +1,29 @@
+name: Core tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements-dev.txt
+            requirements-test.txt
+      - name: Install test dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Check critical Python errors
+        run: python -m ruff check --select E9,F63,F7,F82 tests data_pipeline models robots tools
+      - name: Run dependency-light tests
+        run: >-
+          python -m pytest tests/unit tests/contracts
+          -m "not requires_torch and not requires_opencv and not slow" -q

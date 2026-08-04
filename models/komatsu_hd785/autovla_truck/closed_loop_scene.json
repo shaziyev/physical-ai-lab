@@ -1,0 +1,125 @@
+{
+  "scene_name": "autovla_closed_loop_left_loading_approach",
+  "start": {
+    "description": "northwest construction-site corner used by the original scripted approach",
+    "translation_m": [-25.0, 30.0, 0.0],
+    "yaw_deg": 90.0
+  },
+  "goal": {
+    "description": "finish on the top straight after closing the route loop",
+    "translation_m": [-19.0, 30.0, 0.0],
+    "yaw_deg": 90.0,
+    "position_tolerance_m": 2.5,
+    "yaw_tolerance_deg": 15.0,
+    "stopped_speed_mps": 0.2,
+    "braking_envelope_m": 1.5,
+    "dump_alignment_tolerance_m": 1.0
+  },
+  "language_command": "Drive around the road loop, pass through the loading and dumping zones, then stop on the final straight.",
+  "full_episode_command": "Follow the lane and stop beside the excavator for loading. After the excavator completes three full loading cycles, continue along the lane through the lower-left turn, stop on the left leg, reverse straight into the dumping zone, and dump the load.",
+  "arrival_command": "Follow the lane, stop beside the excavator for loading.",
+  "departure_command": "After loading, follow the lane through the lower-left turn, stop, reverse into the dumping zone, and dump the load.",
+  "route_supervisor": {
+    "enabled": true,
+    "role": "global road supplies steering and route memory; live AutoVLA supplies each five-second distance and speed profile",
+    "lookahead_m": 3.5,
+    "minimum_segment_m": 3.0,
+    "maximum_segment_m": 14.0,
+    "completion_tolerance_m": 1.5,
+    "finish_target_s_m": 10.5
+  },
+  "route_reference": {
+    "style": "closed dark road with white edge lines, straight sections, and four circular 90-degree corners",
+    "surface_height_m": 0.028,
+    "lane_width_m": 6.0,
+    "lane_edge_width_m": 0.22,
+    "closed": true,
+    "segments": [
+      {
+        "type": "line",
+        "start_xy": [-25.0, 30.0],
+        "end_xy": [-13.16, 30.0]
+      },
+      {
+        "type": "arc",
+        "center_xy": [-13.16, 24.0],
+        "radius_m": 6.0,
+        "start_angle_deg": 90.0,
+        "end_angle_deg": 0.0,
+        "samples": 19
+      },
+      {
+        "type": "line",
+        "start_xy": [-7.16, 24.0],
+        "end_xy": [-7.16, -14.0]
+      },
+      {
+        "type": "arc",
+        "center_xy": [-13.16, -14.0],
+        "radius_m": 6.0,
+        "start_angle_deg": 0.0,
+        "end_angle_deg": -90.0,
+        "samples": 19
+      },
+      {
+        "type": "line",
+        "start_xy": [-13.16, -20.0],
+        "end_xy": [-25.0, -20.0]
+      },
+      {
+        "type": "arc",
+        "center_xy": [-25.0, -14.0],
+        "radius_m": 6.0,
+        "start_angle_deg": -90.0,
+        "end_angle_deg": -180.0,
+        "samples": 19
+      },
+      {
+        "type": "line",
+        "start_xy": [-31.0, -14.0],
+        "end_xy": [-31.0, 24.0]
+      },
+      {
+        "type": "arc",
+        "center_xy": [-25.0, 24.0],
+        "radius_m": 6.0,
+        "start_angle_deg": 180.0,
+        "end_angle_deg": 90.0,
+        "samples": 19
+      }
+    ],
+    "zones": [
+      {
+        "name": "loading",
+        "center_xy": [-7.16, -6.12],
+        "yaw_deg": 0.0,
+        "length_m": 7.0,
+        "width_m": 4.6,
+        "color_rgb": [0.05, 0.95, 0.45]
+      },
+      {
+        "name": "dumping",
+        "description": "off-road reverse-in bay behind the lower-left turn",
+        "center_xy": [-31.0, -27.0],
+        "yaw_deg": 0.0,
+        "length_m": 7.0,
+        "width_m": 5.0,
+        "color_rgb": [1.0, 0.48, 0.04],
+        "maneuver_hint": {
+          "stop_xy": [-31.0, -9.0],
+          "stop_yaw_deg": 180.0,
+          "reverse_target_xy": [-31.0, -27.0],
+          "reverse_straight_m": 18.0
+        }
+      }
+    ]
+  },
+  "limits": {
+    "maximum_vla_decisions": 24,
+    "maximum_total_path_m": 150.0,
+    "maximum_speed_mps": 2.5,
+    "minimum_tracking_speed_mps": 0.7,
+    "trajectory_execution_steps": 50,
+    "lookahead_m": 1.15
+  }
+}
