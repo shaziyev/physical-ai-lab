@@ -20,6 +20,7 @@ from data_pipeline.mathscavator9000.contracts.success_metrics import (  # noqa: 
     MIN_SUCCESS_DELIVERED_MASS_KG,
     SUCCESS_METRIC_NAME,
     SUCCESS_METRIC_SCHEMA_VERSION,
+    cycle_completion_statistics,
 )
 from data_pipeline.mathscavator9000.dataset_paths import RAW_TELEOP_ROOT  # noqa: E402
 from robots.mathscavator9000.ramp_layout import DEFAULT_RAMP_ELEVATION_RANGE_M  # noqa: E402
@@ -547,6 +548,11 @@ def _assess_collection_capture(rows: list[dict], trace_rows: list[dict], dt: flo
     )
     duration_s = float(len(rows) * dt)
     retention = retention_metrics(rows)
+    completion = cycle_completion_statistics(
+        (row.get("phase", "") for row in rows),
+        (row.get("actual_swing", float("nan")) for row in rows),
+        sample_dt_s=dt,
+    )
     max_spillage = float(args_cli.max_success_spillage_ratio)
     if not finite:
         warnings.append("non-finite telemetry")
@@ -569,6 +575,20 @@ def _assess_collection_capture(rows: list[dict], trace_rows: list[dict], dt: flo
             f"spillage {100.0 * float(retention['spillage_ratio']):.1f}% "
             f">= {100.0 * max_spillage:.1f}%"
         )
+    if not bool(completion["phase_order_valid"]):
+        warnings.append(
+            f"phase order {completion['phase_runs']} != {completion['expected_phase_runs']}"
+        )
+    if int(completion["return_steps"]) < int(completion["min_return_steps"]):
+        warnings.append(
+            f"RETURN duration {float(completion['return_duration_s']):.2f}s "
+            f"< {float(completion['min_return_duration_s']):.2f}s"
+        )
+    if float(completion["return_swing_progress"]) < float(completion["min_return_swing_progress"]):
+        warnings.append(
+            f"RETURN swing progress {100.0 * float(completion['return_swing_progress']):.1f}% "
+            f"< {100.0 * float(completion['min_return_swing_progress']):.1f}%"
+        )
     return {
         "capture_ready_for_replay": not warnings,
         "quality_warnings": warnings,
@@ -576,6 +596,7 @@ def _assess_collection_capture(rows: list[dict], trace_rows: list[dict], dt: flo
         "duration_s": duration_s,
         "finite_telemetry": finite,
         "peak_load_count": max((int(row["load"]) for row in rows), default=0),
+        "peak_bucket_mass_kg": max((float(row["bucket_mass_kg"]) for row in rows), default=0.0),
         "peak_bed_count": peak_bed,
         "final_delivered_mass_kg": float(rows[-1]["delivered_mass_kg"]) if rows else 0.0,
         "min_success_delivered_mass_kg": min_delivered_mass_kg,
@@ -588,7 +609,9 @@ def _assess_collection_capture(rows: list[dict], trace_rows: list[dict], dt: flo
         "collision_clearance_threshold_m": float(TRUCK_COLLISION_CLEARANCE_M),
         "max_collision_steps_allowed": int(args_cli.max_success_collision_steps),
         "collision_detector": "physx_contact_force_with_proximity_corroboration_v4",
+        "max_success_spillage_ratio": max_spillage,
         **retention,
+        **completion,
     }
 
 
@@ -615,12 +638,26 @@ def _collection_hud_quality(quality: dict[str, object]) -> dict[str, object]:
         "duration_s",
         "finite_telemetry",
         "load_reference_source",
+        "phase_runs",
+        "expected_phase_runs",
+        "phase_order_valid",
+        "return_steps",
+        "min_return_steps",
+        "return_duration_s",
+        "min_return_duration_s",
+        "return_outbound_swing_rad",
+        "return_remaining_swing_rad",
+        "return_swing_progress",
+        "min_return_swing_progress",
+        "return_completed",
     ):
         value = quality.get(key)
         if isinstance(value, (float, np.floating)):
             result[key] = float(value) if np.isfinite(value) else None
         elif isinstance(value, (bool, int, str)) or value is None:
             result[key] = value
+        elif isinstance(value, list) and all(isinstance(item, str) for item in value):
+            result[key] = list(value)
     return result
 
 
@@ -1515,77 +1552,28 @@ def main() -> None:
     write_json_atomic(out_dir / "metadata.json", metadata)
     error_keys = [f"error_{joint}" for joint in ("swing", "boom", "stick", "bucket")]
     errors = np.asarray([[float(row[key]) for key in error_keys] for row in rows], dtype=np.float64)
-    telemetry_keys = [
-        "bucket_mass_kg",
-        "delivered_mass_kg",
-        "bucket_reaction_force_n",
-        "pressure_boom_proxy_bar",
-        "pressure_stick_proxy_bar",
-        "pressure_bucket_proxy_bar",
-        *error_keys,
-    ]
-    finite = bool(
-        np.all(np.isfinite(np.asarray([[float(row[key]) for key in telemetry_keys] for row in rows], dtype=np.float64)))
-    )
-    peak_bed = max(int(row["bed"]) for row in rows)
-    collision_steps = max(int(row["collision_steps"]) for row in trace_rows)
-    truck_collision_detected = bool(
-        collision_steps > 0 or any(bool(int(row.get("truck_collision", 0))) for row in trace_rows)
-    )
-    minimum_truck_clearance_m = min(float(row["truck_clearance_m"]) for row in trace_rows)
-    warnings = []
-    if not finite:
-        warnings.append("capture contains NaN or infinite telemetry")
-    final_delivered_mass_kg = float(rows[-1]["delivered_mass_kg"])
-    if final_delivered_mass_kg < float(args_cli.min_success_delivered_mass_kg):
-        warnings.append(
-            f"retained bed mass {final_delivered_mass_kg:.1f} kg "
-            f"< {float(args_cli.min_success_delivered_mass_kg):.1f} kg"
-        )
-    if bool(args_cli.enable_collision_gate) and collision_steps > int(args_cli.max_success_collision_steps):
-        warnings.append(
-            f"truck collision: {collision_steps} steps > {int(args_cli.max_success_collision_steps)}"
-        )
-    if len(rows) * dt < 5.0:
-        warnings.append("recording is shorter than five seconds")
-    quality = {
-        "capture_ready_for_replay": bool(not warnings),
-        "quality_warnings": warnings,
-        "frames": len(rows),
-        "duration_s": float(len(rows) * dt),
-        "finite_telemetry": finite,
-        "peak_load_count": max(int(row["load"]) for row in rows),
-        "peak_bucket_mass_kg": max(float(row["bucket_mass_kg"]) for row in rows),
-        "peak_bed_count": peak_bed,
-        "final_delivered_mass_kg": final_delivered_mass_kg,
-        "min_success_delivered_mass_kg": float(args_cli.min_success_delivered_mass_kg),
-        "success_metric_schema_version": SUCCESS_METRIC_SCHEMA_VERSION,
-        "success_metric": SUCCESS_METRIC_NAME,
-        "collision_steps": collision_steps,
-        "truck_collision_detected": truck_collision_detected,
-        "collision_gate_enabled": bool(args_cli.enable_collision_gate),
-        "minimum_truck_clearance_m": minimum_truck_clearance_m,
-        "collision_clearance_threshold_m": float(TRUCK_COLLISION_CLEARANCE_M),
-        "max_collision_steps_allowed": int(args_cli.max_success_collision_steps),
-        "collision_detector": "physx_contact_force_with_proximity_corroboration_v4",
-        "target_tracking_error_rad": {
-            joint: {
-                "median": float(np.median(np.abs(errors[:, index]))),
-                "p95": float(np.percentile(np.abs(errors[:, index]), 95)),
-                "max": float(np.max(np.abs(errors[:, index]))),
-            }
-            for index, joint in enumerate(("swing", "boom", "stick", "bucket"))
-        },
-        "pressure_saturation_fraction": {
-            joint: float(
-                np.mean(
-                    np.asarray([float(row[f"pressure_{joint}_proxy_bar"]) for row in rows])
-                    >= 0.99 * pressure_proxy_max_bar[index]
+    quality = _assess_collection_capture(rows, trace_rows, dt)
+    quality.update(
+        {
+            "target_tracking_error_rad": {
+                joint: {
+                    "median": float(np.median(np.abs(errors[:, index]))),
+                    "p95": float(np.percentile(np.abs(errors[:, index]), 95)),
+                    "max": float(np.max(np.abs(errors[:, index]))),
+                }
+                for index, joint in enumerate(("swing", "boom", "stick", "bucket"))
+            },
+            "pressure_saturation_fraction": {
+                joint: float(
+                    np.mean(
+                        np.asarray([float(row[f"pressure_{joint}_proxy_bar"]) for row in rows])
+                        >= 0.99 * pressure_proxy_max_bar[index]
+                    )
                 )
-            )
-            for index, joint in enumerate(("boom", "stick", "bucket"))
-        },
-    }
+                for index, joint in enumerate(("boom", "stick", "bucket"))
+            },
+        }
+    )
     write_json_atomic(out_dir / "quality_report.json", quality)
     print(f"[teleop] wrote {len(rows)} recorded frames -> {out_dir}", flush=True)
 

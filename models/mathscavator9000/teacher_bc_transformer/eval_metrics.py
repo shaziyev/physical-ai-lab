@@ -10,9 +10,11 @@ import numpy as np
 from data_pipeline.mathscavator9000.contracts.subtasks import infer_cycle_phases
 from data_pipeline.mathscavator9000.contracts.success_metrics import (
     MIN_SUCCESS_DELIVERED_MASS_KG,
+    POLICY_DT_S,
     SUCCESS_METRIC_NAME,
     SUCCESS_METRIC_SCHEMA_VERSION,
     TARGET_SUCCESS_DELIVERED_MASS_KG,
+    cycle_completion_statistics,
     delivery_mass_statistics,
     meets_delivery_mass,
     validate_mass_threshold,
@@ -21,9 +23,6 @@ from data_pipeline.mathscavator9000.teleop.teleop_quality import retention_metri
 
 ACTION_NAMES = ("swing", "boom", "stick", "bucket")
 ACTION_REVERSAL_DEADBAND = 0.02
-POLICY_DT_S = 0.1
-MIN_RETURN_STEPS = 10
-MIN_RETURN_SWING_PROGRESS = 0.50
 SPILLAGE_RATIO_EPS = 1.0e-12
 
 
@@ -53,10 +52,6 @@ def _rms_derivative(values: np.ndarray, dt_s: float, order: int) -> float | None
             return None
         result = np.diff(result) / float(dt_s)
     return float(np.sqrt(np.mean(np.square(result))))
-
-
-def _wrapped_angle_delta(end: float, start: float) -> float:
-    return float(np.arctan2(np.sin(end - start), np.cos(end - start)))
 
 
 def episode_summary(
@@ -199,29 +194,21 @@ def episode_summary(
                 "spillage_ratio": float(carry_retention["spillage_ratio"]),
             }
         )
-        return_steps = int(sum(phase == "RETURN" for phase in phases))
-        dump_end = int(boundaries["dump_end"])
-        outbound_swing = abs(
-            _wrapped_angle_delta(float(swing[dump_end]), float(swing[0]))
-        )
-        remaining_swing = abs(
-            _wrapped_angle_delta(float(swing[-1]), float(swing[0]))
-        )
-        progress = (
-            float(np.clip((outbound_swing - remaining_swing) / outbound_swing, 0.0, 1.0))
-            if outbound_swing > 0.05
-            else 0.0
-        )
+        completion = cycle_completion_statistics(phases, swing, sample_dt_s=POLICY_DT_S)
         result.update(
             {
-                "return_steps": return_steps,
-                "return_swing_progress": progress,
-                "return_completed": bool(
-                    return_steps >= MIN_RETURN_STEPS
-                    and progress >= MIN_RETURN_SWING_PROGRESS
-                ),
-                "min_return_steps": MIN_RETURN_STEPS,
-                "min_return_swing_progress": MIN_RETURN_SWING_PROGRESS,
+                key: completion[key]
+                for key in (
+                    "return_steps",
+                    "return_duration_s",
+                    "return_outbound_swing_rad",
+                    "return_remaining_swing_rad",
+                    "return_swing_progress",
+                    "return_completed",
+                    "min_return_steps",
+                    "min_return_duration_s",
+                    "min_return_swing_progress",
+                )
             }
         )
     if max_spillage_ratio is not None:

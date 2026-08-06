@@ -47,6 +47,15 @@ For a command-line detail, the current script's `--help` and parser are the
 authority. Preserve an existing underscore-style option when that is what the
 entry point implements; use dashed options for new public CLIs.
 
+`AppLauncher.add_app_launcher_args` calls `parse_known_args()` internally, so
+`--help` on a simulator entry point exits with a "required arguments" error and
+a truncated usage line unless the script's required options are supplied too:
+
+```powershell
+isaaclab.bat -p models\mathscavator9000\teacher_bc_transformer\eval_policy.py `
+  --checkpoint <path> --help
+```
+
 ## Repository map and ownership
 
 | Path | Owns |
@@ -167,6 +176,18 @@ installed Isaac Sim `python.bat` from its developer shell or place that launcher
 on `PATH`; never hard-code its machine-specific installation directory into
 repository files.
 
+Several Isaac Lab installations may coexist on one host, and a `VERSION` file
+reading 3.0.0 does not imply the required simulator. Identify the launcher by
+the Isaac Sim build its `_isaac_sim` junction resolves to, never by directory
+name, and set `ISAACLAB_BAT` in the process environment when the correct
+launcher is not on `PATH`:
+
+```powershell
+$env:ISAACLAB_BAT = "<install>\isaaclab.bat"
+$sim = (Get-Item (Join-Path (Split-Path $env:ISAACLAB_BAT) "_isaac_sim")).Target
+"$sim -> " + (Get-Content (Join-Path $sim VERSION) -TotalCount 1)  # expect 6.0.1-*
+```
+
 There is no monolithic compile/package build. Python packages run directly
 from the checkout. In this repository, “build” means one of these explicit
 operations:
@@ -217,6 +238,20 @@ Use `--viz none` for headless jobs and `--viz kit` for an interactive Isaac
 Lab viewer. The default full loading task has 3,000 stones. `--test_stones`
 reduces that to 100 and is for smoke/integration checks only, never for a
 reported training or evaluation result.
+
+`--viz` is `AppLauncher`'s alias for `--visualizer` and is contributed by
+`add_app_launcher_args`; it will not appear in an entry point's own parser
+source, so do not conclude a script lacks it. Omitting `--viz` entirely is also
+headless, and `--headless` is deprecated in favor of `--viz none`.
+
+Kit startup on a machine without working RTX sensor libraries logs native
+plugin failures for `omni.sensors.nv.lidar`, `radar`, `acoustic`, and
+`_rtx_sensors_gmo`, sometimes with a `Windows fatal exception: code 0xc0000139`
+dump. Those messages are not fatal for state-only workloads such as privileged
+teacher evaluation, which completes normally afterwards. They do block RTX
+sensor collection, `student_bc_transformer/collect.py`, and the Replicator
+recorder. Confirm `Simulation App Startup Complete` before treating a run as
+failed.
 
 ## End-to-end data lineage
 
@@ -333,11 +368,19 @@ normalized joint-rate actions. See
 [`models/mathscavator9000/teacher_bc_transformer/README.md`](models/mathscavator9000/teacher_bc_transformer/README.md)
 for the schema and checkpoint evidence.
 
-Fetch the selected LFS artifacts before training or evaluation:
+Fetch the selected LFS artifacts before training or evaluation, then confirm
+the pull delivered content rather than pointers:
 
 ```powershell
 git lfs pull
+git lfs ls-files -s
 ```
+
+Sizes reported in MB indicate real content; a file still stored as a pointer is
+well under 1 KB. An LFS object id is the file's SHA-256, so
+`Get-FileHash <path> -Algorithm SHA256` both verifies the artifact against
+`git lfs ls-files -s` and produces the checkpoint hash required with every
+benchmark result.
 
 The selected training recipe is:
 

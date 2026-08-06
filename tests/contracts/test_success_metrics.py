@@ -7,6 +7,7 @@ import numpy as np
 from data_pipeline.mathscavator9000.contracts.success_metrics import (
     MIN_SUCCESS_DELIVERED_MASS_KG,
     TARGET_SUCCESS_DELIVERED_MASS_KG,
+    cycle_completion_statistics,
     delivery_mass_statistics,
     meets_delivery_mass,
 )
@@ -65,6 +66,53 @@ def test_shared_mass_helpers_and_aggregate() -> None:
     assert result["partial_success_rate"] == 1.0
     assert result["success_rate"] == 0.5
     assert result["mean_final_delivered_mass_kg"] == 950.0
+
+
+def test_cycle_completion_scales_return_duration_to_teleop_rate() -> None:
+    phases = ["dig"] * 10 + ["carry"] * 10 + ["dump"] * 10 + ["return"] * 60
+    swing = (
+        [0.0] * 10
+        + list(np.linspace(0.0, -1.5, 10))
+        + list(np.linspace(-1.5, -2.0, 10))
+        + list(np.linspace(-2.0, -0.5, 60))
+    )
+
+    result = cycle_completion_statistics(phases, swing, sample_dt_s=1.0 / 60.0)
+
+    assert result["phase_runs"] == ["dig", "carry", "dump", "return"]
+    assert result["phase_order_valid"]
+    assert result["return_steps"] == 60
+    assert result["min_return_steps"] == 60
+    assert math.isclose(result["return_duration_s"], 1.0)
+    assert result["return_swing_progress"] >= 0.70
+    assert result["return_completed"]
+
+
+def test_cycle_completion_rejects_bad_order_and_short_or_stalled_return() -> None:
+    bad_order = cycle_completion_statistics(
+        ["dig", "dump", "carry"] + ["return"] * 60,
+        [0.0, -2.0, -2.0] + list(np.linspace(-2.0, -0.5, 60)),
+        sample_dt_s=1.0 / 60.0,
+    )
+    assert not bad_order["phase_order_valid"]
+
+    short_return = cycle_completion_statistics(
+        ["dig", "carry", "dump"] + ["return"] * 59,
+        [0.0, -1.0, -2.0] + list(np.linspace(-2.0, -0.5, 59)),
+        sample_dt_s=1.0 / 60.0,
+    )
+    assert short_return["phase_order_valid"]
+    assert not short_return["return_completed"]
+
+    stalled_return = cycle_completion_statistics(
+        ["dig", "carry", "dump"] + ["return"] * 60,
+        [0.0, -1.0, -2.0] + [-2.0] * 60,
+        sample_dt_s=1.0 / 60.0,
+    )
+    assert stalled_return["phase_order_valid"]
+    assert stalled_return["return_steps"] == stalled_return["min_return_steps"]
+    assert stalled_return["return_swing_progress"] == 0.0
+    assert not stalled_return["return_completed"]
 
 
 def test_action_and_boom_motion_smoothness_metrics() -> None:

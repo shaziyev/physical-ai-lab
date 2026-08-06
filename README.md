@@ -14,22 +14,23 @@ who are curious about embodied AI but may not yet be robotics programmers.
 ## See the result first
 
 <a href="https://www.youtube.com/watch?v=ZnmPijXa6qU">
-  <img src="media/unreal_engine_sim2sim_autonomous_excavator_and_g1_thumbnail.jpg" alt="Autonomous excavator and Unitree G1 operating in an Unreal Engine worksite" width="960">
+  <img src="media/unreal_engine_sim2sim_autonomous_excavator_and_g1_frame_thumbnail.jpg" alt="Autonomous excavator and Unitree G1 operating in an Unreal Engine worksite" width="960">
 </a>
 
 **[Watch the Unreal Engine Sim2Sim demonstration on YouTube](https://www.youtube.com/watch?v=ZnmPijXa6qU).**
 An excavator trained from an Isaac Sim/PhysX workflow and a Unitree G1 humanoid
 operate in an Unreal Engine environment, with picture-in-picture views showing
-what the robots see. This is the destination; the rest of the repository shows
-how to build toward it.
+what the robots see.
 
 <a href="https://www.youtube.com/watch?v=HrGDpg4L48c">
-  <img src="media/end_to_end_autonomous_excavation_and_hauling_mission_thumbnail.jpg" alt="Excavator loading a haul truck before the truck drives to the dumping area" width="960">
+  <img src="media/end_to_end_autonomous_excavation_and_hauling_mission_frame_thumbnail.jpg" alt="Excavator loading a haul truck before the truck drives to the dumping area" width="960">
 </a>
 
 **[Watch the full end-to-end excavation and hauling mission on YouTube](https://www.youtube.com/watch?v=HrGDpg4L48c).**
 The excavator loads a truck, the truck follows its route, and the material is
 dumped at the destination.
+
+This repository documents the complete journey—from data generation and simulation to autonomous execution—so you can reproduce, understand, and extend the entire pipeline.
 
 ## What you will learn
 
@@ -123,6 +124,13 @@ That prompt asks the coding agent to find the maintained command in
 [AGENTS.md](AGENTS.md), check the machine, and launch the experiment without
 forcing a first-time reader to understand every flag.
 
+When the prompt succeeds, the Isaac Lab viewer should show the neural teacher
+executing the dig, carry, dump, and return cycle against the full stone pile,
+similar to this dump-phase example. The randomized truck side and ramp pose may
+differ between episodes.
+
+<img src="media/screenshot_isaac_bc_transformer_teacher.png" alt="Isaac Lab viewer showing the BC-Transformer excavator teacher dumping stones into the haul truck" width="960">
+
 ## Build the complete pipeline with an AI coding agent
 
 Run one stage at a time. Let the agent complete a smoke test and explain the
@@ -132,17 +140,24 @@ below assumes the agent is working from the repository root.
 ### 1. Record human teleoperation
 
 ```text
-Read AGENTS.md and the MathScavator data-pipeline guide. Help me create a small,
-quality-checked teleoperation dataset for the excavator. Verify the simulator
-and input dependencies, launch the browser teleoperation interface, and teach
-me the controls for DIG, CARRY, DUMP, and RETURN. Start with one disposable
-smoke episode before proposing a full-pile recording session.
+Read AGENTS.md and the MathScavator data-pipeline guide. Verify the simulator
+and browser-input dependencies, launch teleoperation, and teach me the DIG,
+CARRY, DUMP, and RETURN controls.
 
-Store raw and generated outputs only in their documented raw, work, or
-artifacts locations. Do not accept an episode that violates phase order,
-return-completion, collision, or quality requirements. When we finish, show me
-which episodes passed, which failed, and why.
+Record one disposable full-pile (3,000-stone) episode under artifacts.
+Use the collector’s built-in quality gates and enable
+zero-tolerance collision rejection. Do not weaken or bypass any gate.
+
+If it passes, propose—but do not start—a small raw-data collection. Keep all
+outputs in documented raw, work, or artifacts paths, and summarize every
+attempt with its pass/fail reasons.
 ```
+
+After the prompt launches the collector, the local browser should show the
+live cab stream alongside dataset progress, load and cycle metrics, an external
+camera view, and the excavator joint angles, similar to this example:
+
+<img src="media/screenshot_browser_teleop.png" alt="Browser teleoperation HUD showing the excavator loading the haul truck with live dataset progress, load telemetry, cycle metrics, an external camera view, and joint angles" width="960">
 
 ### 2. Expand demonstrations with Isaac Lab Mimic
 

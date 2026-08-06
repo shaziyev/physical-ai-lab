@@ -213,6 +213,18 @@ bed mass and the strict spillage gate. Checkpoints should be compared using
 identical seeds, scene randomization, horizon, thresholds, and smoothing
 settings.
 
+`--success_mass_kg` defaults to `TARGET_SUCCESS_DELIVERED_MASS_KG`, which is
+1,000 kg from the earlier mass-only contract. The strict VLA-aligned gate is
+700 kg, so pass `--success_mass_kg 700` and `--max_spillage_ratio 0.2`
+explicitly on every strict evaluation; omitting them silently scores the run
+against a different success contract.
+
+With `--randomize_scene`, truck layouts alternate strictly by episode index:
+even indices are physical-left and odd indices are physical-right. Use an even
+`--num_episodes` so the two sides stay balanced. Two episodes is the smallest
+run that exercises both layouts and therefore both directions of the
+canonical-left reflection.
+
 Reproduce the selected checkpoint's matched evaluation protocol:
 
 ```powershell
@@ -225,7 +237,7 @@ $Checkpoint = "models\mathscavator9000\teacher_bc_transformer\runs\bc_xfmr_mimic
   --partial_success_mass_kg 500 --success_mass_kg 700 `
   --max_spillage_ratio 0.2 `
   --side_canonicalization auto --device cuda:0 --viz none `
-  --output models\mathscavator9000\teacher_bc_transformer\eval\reproduction_epoch1600_vla_strict_seed211.json
+  --output models\mathscavator9000\teacher_bc_transformer\eval\live_demo\reproduction_epoch1600_vla_strict_seed211.json
 ```
 
 Replace `--viz none` with `--viz kit` to watch the rollout. Add
@@ -234,6 +246,30 @@ Replace `--viz none` with `--viz kit` to watch the rollout. Add
 evaluator still runs the intervening episodes so simulator reset history and
 outcomes remain reproducible. Extra policy-side boom smoothing is disabled by
 default because v4 demonstrations already contain executed commands.
+
+`--viz` comes from Isaac Lab's `AppLauncher` as an alias of `--visualizer`, so
+it is absent from this script's own parser. Omitting it runs headless.
+
+### Two-episode visual demonstration
+
+The shortest way to watch the selected teacher work: one left-side and one
+right-side episode against the full 3,000-stone pile under the strict gates,
+roughly three minutes including Kit startup.
+
+```powershell
+& $IsaacLab -p models\mathscavator9000\teacher_bc_transformer\eval_policy.py `
+  --checkpoint $Checkpoint `
+  --num_episodes 2 --horizon_s 25 --seed 211 `
+  --randomize_scene --ramp_elevation_range_m 0.25 `
+  --partial_success_mass_kg 500 --success_mass_kg 700 `
+  --max_spillage_ratio 0.2 `
+  --side_canonicalization auto --device cuda:0 --viz kit `
+  --output models\mathscavator9000\teacher_bc_transformer\eval\live_demo\visual_demo.json
+```
+
+Episode 000 is physical-left and episode 001 is physical-right. Two episodes
+demonstrate the policy; they do not reproduce the 50-episode benchmark below,
+and a two-episode result should never be reported as a success rate.
 
 ### Latest VLA-aligned epoch-1600 result
 
