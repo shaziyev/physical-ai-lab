@@ -1,6 +1,6 @@
 # Physical AI Lab
 
-Agentic engineering is lowering the barrier to physical AI. A person working
+Agentic Engineering is lowering the barrier to Physical AI. A person working
 with capable coding agents can explore ideas that once demanded a large,
 specialized robotics team—and can compress parts of the development cycle by
 roughly **20–30×**. This project demonstrates what is possible to achieve with

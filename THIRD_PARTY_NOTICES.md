@@ -9,10 +9,8 @@ are in `third_party_licenses/MathWorks-autonomous-excavator.txt`.
 
 ## Komatsu HD785-7 visual model
 
-“Komatsu HD785-7 Dump Truck” by Maxim Lukyanov (published under the former
-`@Mad_Huron` handle and currently listed as `@Kakobychno`) is licensed under
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The source model,
-created in cooperation with Denis Shikunov, is
+“Komatsu HD785-7 Dump Truck” by `Mad_Huron` is licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The source model is
 [hosted on Sketchfab](https://sketchfab.com/3d-models/komatsu-hd785-7-dump-truck-9f6d3aaf49f4460e81fa8b47f767bdd0).
 
 Changes in this repository include debranding of texture atlases, USD
