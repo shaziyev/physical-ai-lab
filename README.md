@@ -37,12 +37,11 @@ This repository documents the complete journey—from data generation and simula
 Physical AI connects perception, decision-making, and action inside a body that
 must obey physics. In this lab, the body is an articulated excavator, the world
 contains a haul truck and a stone material pile, and every learned policy
-must prove itself by acting in the simulator—not merely by obtaining a low
-training loss.
+must prove itself by acting in the simulator.
 
 The project teaches one complete learning loop:
 
-1. **Produce and record teleoperation data.** Control the excavator yourself,
+1. **Produce and record teleoperation data.** Control the excavator yourself (just like in a video game),
    mark the dig, carry, dump, and return phases, and retain demonstrations that
    pass quality and safety checks.
 
